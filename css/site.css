@@ -1,21 +1,19 @@
 /* Raf Miastkowski portfolio: shared styles */
 :root{
-  color-scheme:light dark;
-  --bg:light-dark(#ffffff,#12161c);
-  --soft:light-dark(#f6f4f0,#1a1f27);        /* warm light grey */
-  --tint:light-dark(#fff1e3,#2a2018);        /* pale smile orange */
-  --ink:light-dark(#161d26,#eef1f5);         /* squid ink */
-  --muted:light-dark(#525a66,#a9b1bd);
-  --line:light-dark(#e4e0d8,#2c333d);
+  color-scheme:light;
+  --bg:#ffffff;
+  --soft:#f6f4f0;        /* warm light grey */
+  --tint:#fff1e3;        /* pale smile orange */
+  --ink:#161d26;         /* squid ink */
+  --muted:#525a66;
+  --line:#e4e0d8;
   --orange:#ff8a00;                          /* smile orange: fills only */
-  --accent:light-dark(#b34700,#ffad5c);      /* orange that passes AA as text */
-  --blue:light-dark(#0a62c9,#7cb7ff);        /* links, prime-ish blue */
-  --card:light-dark(#ffffff,#1b2028);
-  --good:light-dark(#0b6b4f,#6fd6ae);
+  --accent:#b34700;      /* orange that passes AA as text */
+  --blue:#0a62c9;        /* links, prime-ish blue */
+  --card:#ffffff;
+  --good:#0b6b4f;
   --max:1180px;
 }
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Figtree","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -150,7 +148,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .ui .cta{display:inline-block;padding:6px 14px;border-radius:8px;background:#ffd04d;font-weight:600;margin:4px 0 10px}
 .ui .subj{font-weight:700;font-size:15px;margin-bottom:8px}
 .ui a{color:#1f58c7}
-mark{background:light-dark(#ffe1d8,#5a2418);color:inherit;padding:0 2px;border-radius:3px}
+mark{background:#ffe1d8;color:inherit;padding:0 2px;border-radius:3px}
 .ui mark{background:#ffe1d8;color:#1a1c22}
 .note{font-size:14px;color:var(--muted)}
 .callout{background:var(--tint);border-radius:22px;padding:clamp(22px,4vw,40px)}
