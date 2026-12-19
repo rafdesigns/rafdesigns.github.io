@@ -50,6 +50,7 @@
     <a href="#rules">The rules</a>
     <a href="#adoption">Adoption</a>
     <a href="#advisor">Research advisor</a>
+    <a href="#pages">Landing pages</a>
     <a href="#outcome">Outcome</a>
   </nav>
 
@@ -86,22 +87,11 @@
   <section class="band" id="what" aria-labelledby="wh-h" style="padding-top:0">
     <div class="wrap">
       <h2 id="wh-h">One tool for checking, writing, and full specs</h2>
-      <div class="cards3">
-        <div><span class="tag">Check</span><p>Reviews conversation copy against the guidelines. Works from a draft, a screenshot, or a prototype.</p></div>
-        <div><span class="tag">Write</span><p>Writes new agent replies, including how the agent confirms and how it handles errors.</p></div>
-        <div><span class="tag">Full spec</span><p>Turns a requirements doc into a full conversation design spec, ready for the agent team.</p></div>
-      </div>
-      <h3 style="margin-top:36px">Nothing to memorize</h3>
-      <p>I wrote the prompts as plain requests, so people hand the tool what they have.</p>
-      <table class="say">
-        <thead><tr><th scope="col">You say</th><th scope="col">What happens</th></tr></thead>
-        <tbody>
-          <tr><td>Check this</td><td>Reviews what you hand over</td></tr>
-          <tr><td>Write the replies for this flow</td><td>Drafts the agent's responses</td></tr>
-          <tr><td>Write a full spec from this BRD</td><td>Builds the full spec</td></tr>
-          <tr><td>Don't stop to ask for approval</td><td>Runs every step in one pass</td></tr>
-        </tbody>
-      </table>
+      <p>The tool's landing page, which I wrote, sums it up in three verbs. The prompts are plain requests, so there's nothing to memorize. Select the image to see it larger.</p>
+      <figure class="shot-wide">
+        <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/cxd-what-prompt.webp" width="1400" height="825" loading="lazy" alt="Two sections of the CxD Agent landing page. What it does: Check reviews conversation copy against the CxD rules, Write writes new agent replies, and Full spec turns a BRD or requirements doc into a full spec. How to prompt Kiro: nothing to memorize, hand Kiro what you have, with four plain requests like Check this and Write the replies for this flow."></button>
+        <figcaption>From the CxD Agent landing page. Internal tool names are blurred.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -161,18 +151,18 @@
   </section>
 
   <section class="band" id="adoption" aria-labelledby="ad-h" style="padding-top:0">
-    <div class="wrap two">
-      <div>
+    <div class="wrap">
+      <div style="max-width:760px">
         <h2 id="ad-h">Making it easy to pick up</h2>
         <p>A tool only helps if people use it. I was the first conversation designer to publish a tool in our internal skill library, and I treated the rollout as a content problem too.</p>
         <ul class="plain">
-          <li>A landing page with one copy-and-paste setup block and a fix for each common problem</li>
+          <li>A landing page for each skill, with one copy-and-paste setup block and a fix for each common problem (shown below)</li>
           <li>A self-serve guide for UX designers and writers, with sample prompts</li>
           <li>Demos at team meetings, showing the path from requirements to a working prototype</li>
         </ul>
         <p>It started with the Payments UX designers, then spread to the conversation design team and beyond. More than 200 teammates have used it.</p>
       </div>
-      <figure class="shot-wide"><img src="images/cxd-agent.webp" width="1400" height="638" loading="lazy" alt="Top of the CxD Agent 2.0 landing page: a conversation design tool that reviews and writes agent replies, with a sample reply proposing how to apply a payment across three invoices."><figcaption>The landing page I wrote for the tool</figcaption></figure>
+
     </div>
   </section>
 
@@ -185,17 +175,41 @@
           <p>It checks completed UX studies, including 500+ in our research repository, along with published AI design guidance and the review gates a design has to clear. It returns a short checklist ordered by what you're least likely to know already. It never pads the list: two flags means two things worth your attention.</p>
           <p>More than 50 teammates use it.</p>
         </div>
-        <div>
-          <h3>Five kinds of flag</h3>
-          <p class="note">Each starts with a verb, so you can tell at a glance whether it's a two-minute read or a meeting.</p>
-          <dl class="flags">
-            <div><dt>Read</dt><dd>A completed study covers this</dd></div>
-            <div><dt>Raise</dt><dd>Someone else needs to approve this choice</dd></div>
-            <div><dt>Decide</dt><dd>Two sources disagree. Pick one and log why.</dd></div>
-            <div><dt>Note</dt><dd>No completed research. You're using your judgment.</dd></div>
-            <div><dt>Confirm</dt><dd>A published rule applies. Was this deliberate?</dd></div>
-          </dl>
-        </div>
+        <figure class="mockfig">
+          <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/ri-report.webp" width="1400" height="858" loading="lazy" alt="What a report returns, from the Research and Insights Advisor landing page: a checklist of up to five flags ordered by what you're least likely to know, next to a sample report for a payment confirmation spec with five flags such as Read, Note, Raise, and Decide, and the detail for the first flag."></button>
+          <figcaption>A sample report. Names and sources are blurred.</figcaption>
+        </figure>
+      </div>
+      <figure class="shot-wide" style="margin-top:32px">
+        <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/ri-flags.webp" width="1400" height="612" loading="lazy" alt="Five kinds of flag. Each opens with a verb: Read, a completed study covers this. Raise, needs approval to ship. Decide, two sources disagree. Note, no completed research. Confirm, a published rule applies."></button>
+        <figcaption>From the Research &amp; Insights Advisor landing page</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="pages" aria-labelledby="lp-h">
+    <div class="wrap">
+      <h2 id="lp-h">The landing pages I wrote</h2>
+      <p>Each skill has its own landing page. I wrote and designed both, with setup in one copy-and-paste block. Scroll inside each page, or open it full size. Setup commands are cropped out, and internal names are blurred.</p>
+      <div class="pages">
+        <figure>
+          <div class="frame" tabindex="0" role="region" aria-label="CxD Agent landing page, scrollable"><img src="images/cxd-landing-full.webp" width="1400" height="1084" loading="lazy" alt="The full CxD Agent 2.0 landing page: a hero with a sample apply payment reply, What it does, How to prompt Kiro, and links to more skills."></div>
+          <figcaption><b>CxD Agent</b> · <a href="images/cxd-landing-full.webp">Open full page</a></figcaption>
+          <ul class="plain">
+            <li>"Nothing to memorize. Hand Kiro what you have." replaces a prompt guide.</li>
+            <li>The hero shows a real reply instead of describing one.</li>
+            <li>Three verbs (Check, Write, Full spec) cover everything it does.</li>
+          </ul>
+        </figure>
+        <figure>
+          <div class="frame" tabindex="0" role="region" aria-label="Research and Insights Advisor landing page, scrollable"><img src="images/ri-landing-full.webp" width="1400" height="1707" loading="lazy" alt="The full Research and Insights Advisor landing page: a hero with a sample chat, What a report returns, How to prompt Kiro, Five kinds of flag, and links to more skills."></div>
+          <figcaption><b>Research &amp; Insights Advisor</b> · <a href="images/ri-landing-full.webp">Open full page</a></figcaption>
+          <ul class="plain">
+            <li>Every flag starts with a verb, so people can triage at a glance.</li>
+            <li>"It never pads to five" sets expectations about short reports.</li>
+            <li>Troubleshooting is written as symptom, then fix (cropped here).</li>
+          </ul>
+        </figure>
       </div>
     </div>
   </section>
