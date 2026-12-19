@@ -216,3 +216,8 @@ ul.plain li{margin:6px 0}
 .pages figcaption{font-size:15px}
 .pages ul.plain{margin:0;color:var(--muted);font-size:15px}
 .mockfig button.zoom img{display:block;width:100%;border-radius:12px;border:1px solid var(--line)}
+button.linkish{background:none;border:0;padding:0;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer}
+dialog#lightbox.tall{overflow-y:auto;width:min(1100px,96vw)}
+dialog#lightbox.tall img{max-height:none;width:100%}
+dialog#lightbox.tall .close{position:sticky;top:0;z-index:1}
+button.zoom.linkish{display:inline;width:auto;border-radius:0;cursor:pointer}

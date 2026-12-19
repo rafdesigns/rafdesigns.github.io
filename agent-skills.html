@@ -194,7 +194,7 @@
       <div class="pages">
         <figure>
           <div class="frame" tabindex="0" role="region" aria-label="CxD Agent landing page, scrollable"><img src="images/cxd-landing-full.webp" width="1400" height="1084" loading="lazy" alt="The full CxD Agent 2.0 landing page: a hero with a sample apply payment reply, What it does, How to prompt Kiro, and links to more skills."></div>
-          <figcaption><b>CxD Agent</b> · <a href="images/cxd-landing-full.webp">Open full page</a></figcaption>
+          <figcaption><b>CxD Agent</b> · <button type="button" class="zoom linkish" data-tall data-src="images/cxd-landing-full.webp" data-alt="Full CxD Agent landing page">Open full page</button></figcaption>
           <ul class="plain">
             <li>"Nothing to memorize. Hand Kiro what you have." replaces a prompt guide.</li>
             <li>The hero shows a real reply instead of describing one.</li>
@@ -203,7 +203,7 @@
         </figure>
         <figure>
           <div class="frame" tabindex="0" role="region" aria-label="Research and Insights Advisor landing page, scrollable"><img src="images/ri-landing-full.webp" width="1400" height="1707" loading="lazy" alt="The full Research and Insights Advisor landing page: a hero with a sample chat, What a report returns, How to prompt Kiro, Five kinds of flag, and links to more skills."></div>
-          <figcaption><b>Research &amp; Insights Advisor</b> · <a href="images/ri-landing-full.webp">Open full page</a></figcaption>
+          <figcaption><b>Research &amp; Insights Advisor</b> · <button type="button" class="zoom linkish" data-tall data-src="images/ri-landing-full.webp" data-alt="Full Research &amp; Insights Advisor landing page">Open full page</button></figcaption>
           <ul class="plain">
             <li>Every flag starts with a verb, so people can triage at a glance.</li>
             <li>"It never pads to five" sets expectations about short reports.</li>
@@ -240,7 +240,7 @@
 <script>
 {
   const d=document.getElementById('lightbox'),im=document.getElementById('lb-img');
-  document.querySelectorAll('button.zoom').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');im.src=s.src;im.alt=s.alt;d.showModal();}));
+  document.querySelectorAll('button.zoom').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');im.src=s?s.src:b.dataset.src;im.alt=s?s.alt:b.dataset.alt;d.classList.toggle('tall','tall' in b.dataset);d.showModal();d.scrollTop=0;}));
   document.getElementById('lb-close').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d)d.close();});
 }
