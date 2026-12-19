@@ -190,10 +190,10 @@
   <section class="band" id="pages" aria-labelledby="lp-h">
     <div class="wrap">
       <h2 id="lp-h">The landing pages I wrote</h2>
-      <p>Each skill has its own landing page. I wrote and designed both, with setup in one copy-and-paste block. Scroll inside each page, or open it full size. Setup commands are cropped out, and internal names are blurred.</p>
+      <p>Each skill has its own landing page. I wrote and designed both, with setup in one copy-and-paste block. Scroll inside each page, or open it full size and select it to zoom in. Commands are shortened to placeholders, and internal names are blurred.</p>
       <div class="pages">
         <figure>
-          <div class="frame" tabindex="0" role="region" aria-label="CxD Agent landing page, scrollable"><img src="images/cxd-landing-full.webp" width="1400" height="1084" loading="lazy" alt="The full CxD Agent 2.0 landing page: a hero with a sample apply payment reply, What it does, How to prompt Kiro, and links to more skills."></div>
+          <div class="frame" tabindex="0" role="region" aria-label="CxD Agent landing page, scrollable"><img src="images/cxd-landing-full.webp" width="1880" height="4049" loading="lazy" alt="The full CxD Agent 2.0 landing page: a hero with a sample apply payment reply, What it does, How to prompt Kiro, and links to more skills."></div>
           <figcaption><b>CxD Agent</b> · <button type="button" class="zoom linkish" data-tall data-src="images/cxd-landing-full.webp" data-alt="Full CxD Agent landing page">Open full page</button></figcaption>
           <ul class="plain">
             <li>"Nothing to memorize. Hand Kiro what you have." replaces a prompt guide.</li>
@@ -202,12 +202,12 @@
           </ul>
         </figure>
         <figure>
-          <div class="frame" tabindex="0" role="region" aria-label="Research and Insights Advisor landing page, scrollable"><img src="images/ri-landing-full.webp" width="1400" height="1707" loading="lazy" alt="The full Research and Insights Advisor landing page: a hero with a sample chat, What a report returns, How to prompt Kiro, Five kinds of flag, and links to more skills."></div>
+          <div class="frame" tabindex="0" role="region" aria-label="Research and Insights Advisor landing page, scrollable"><img src="images/ri-landing-full.webp" width="1820" height="8000" loading="lazy" alt="The full Research and Insights Advisor landing page: a hero with a sample chat, What a report returns, How to prompt Kiro, Five kinds of flag, and links to more skills."></div>
           <figcaption><b>Research &amp; Insights Advisor</b> · <button type="button" class="zoom linkish" data-tall data-src="images/ri-landing-full.webp" data-alt="Full Research &amp; Insights Advisor landing page">Open full page</button></figcaption>
           <ul class="plain">
             <li>Every flag starts with a verb, so people can triage at a glance.</li>
             <li>"It never pads to five" sets expectations about short reports.</li>
-            <li>Troubleshooting is written as symptom, then fix (cropped here).</li>
+            <li>Troubleshooting is written as symptom, then fix.</li>
           </ul>
         </figure>
       </div>
@@ -240,9 +240,17 @@
 <script>
 {
   const d=document.getElementById('lightbox'),im=document.getElementById('lb-img');
-  document.querySelectorAll('button.zoom').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');im.src=s?s.src:b.dataset.src;im.alt=s?s.alt:b.dataset.alt;d.classList.toggle('tall','tall' in b.dataset);d.showModal();d.scrollTop=0;}));
+  const unzoom=()=>{d.classList.remove('zoomed');im.style.width='';};
+  document.querySelectorAll('button.zoom').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');im.src=s?s.src:b.dataset.src;im.alt=s?s.alt:b.dataset.alt;unzoom();d.classList.toggle('tall','tall' in b.dataset);d.showModal();d.scrollTop=0;}));
+  im.addEventListener('click',e=>{
+    if(d.classList.contains('zoomed')){unzoom();return;}
+    const r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+    d.classList.add('zoomed');im.style.width=(r.width*2)+'px';
+    requestAnimationFrame(()=>{const n=im.getBoundingClientRect();d.scrollLeft+=n.left+fx*n.width-d.clientWidth/2;d.scrollTop+=n.top+fy*n.height-d.clientHeight/2;});
+  });
   document.getElementById('lb-close').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d)d.close();});
+  d.addEventListener('close',unzoom);
 }
 </script>
 </body>

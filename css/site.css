@@ -221,3 +221,10 @@ dialog#lightbox.tall{overflow-y:auto;width:min(1100px,96vw)}
 dialog#lightbox.tall img{max-height:none;width:100%}
 dialog#lightbox.tall .close{position:sticky;top:0;z-index:1}
 button.zoom.linkish{display:inline;width:auto;border-radius:0;cursor:pointer}
+dialog#lightbox img{cursor:zoom-in}
+dialog#lightbox.zoomed{overflow:auto;width:96vw;max-width:96vw}
+dialog#lightbox.zoomed img{max-width:none;max-height:none;cursor:zoom-out;margin:0}
+dialog#lightbox.zoomed .close{position:sticky;top:0;left:0;z-index:1}
+dialog#lightbox.zoomed .close,dialog#lightbox.tall .close{position:fixed;top:calc(3vh + 14px);right:calc(2vw + 18px);margin:0;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+dialog#lightbox.tall:not(.zoomed) img{margin-top:56px}
+dialog#lightbox.zoomed .close,dialog#lightbox.tall .close{width:auto;left:auto;display:inline-block}

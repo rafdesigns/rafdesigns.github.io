@@ -268,9 +268,17 @@
 <script>
 {
   const d=document.getElementById('lightbox'),im=document.getElementById('lb-img');
-  document.querySelectorAll('button.zoom').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');im.src=s.src;im.alt=s.alt;d.showModal();}));
+  const unzoom=()=>{d.classList.remove('zoomed');im.style.width='';};
+  document.querySelectorAll('button.zoom').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');im.src=s?s.src:b.dataset.src;im.alt=s?s.alt:b.dataset.alt;unzoom();d.classList.toggle('tall','tall' in b.dataset);d.showModal();d.scrollTop=0;}));
+  im.addEventListener('click',e=>{
+    if(d.classList.contains('zoomed')){unzoom();return;}
+    const r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+    d.classList.add('zoomed');im.style.width=(r.width*2)+'px';
+    requestAnimationFrame(()=>{const n=im.getBoundingClientRect();d.scrollLeft+=n.left+fx*n.width-d.clientWidth/2;d.scrollTop+=n.top+fy*n.height-d.clientHeight/2;});
+  });
   document.getElementById('lb-close').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d)d.close();});
+  d.addEventListener('close',unzoom);
 }
 </script>
 </body>
