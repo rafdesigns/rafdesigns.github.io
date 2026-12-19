@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>German e-invoicing case study</title>
+<meta name="claude:search" content="Portfolio case study about rewriting a German tax registration and XRechnung e-invoicing setup flow for public sector customers. Readers see the problem, two rounds of before-and-after content decisions with research in between shown as recreated dialogs, emails, and alerts, and the outcome. Light grey header with key figures and orange accents, white body.">
+<meta name="description" content="How UX writing made German public sector tax and e-invoicing setup self-serve on Amazon Business.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./">Raf Miastkowski</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="./#work" aria-current="page">Recent work</a></li>
+        <li><a href="./#earlier">Earlier work</a></li>
+        <li><a href="./#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cs-hero band">
+    <div class="wrap">
+      <a class="crumb" href="./#work">← All work</a>
+      <h1>Making German e-invoicing setup self-serve</h1>
+      <p class="lede">German public sector buyers can only pay suppliers who send legally compliant e-invoices. I rewrote the setup flow and emails so their admins could register and switch on e-invoicing without calling support.</p>
+      <div class="stats">
+        <div><b>$35.3M</b><span>projected first-year sales the flow unblocked</span></div>
+        <div><b>8,000+</b><span>registrations</span></div>
+        <div><b>668</b><span>public sector customers set up</span></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#problem">Problem</a>
+    <a href="#flow">The flow</a>
+    <a href="#round1">Round 1</a>
+    <a href="#research">Research</a>
+    <a href="#round2">Round 2</a>
+    <a href="#outcome">Outcome</a>
+  </nav>
+
+  <section class="band" id="overview" aria-labelledby="ov-h">
+    <div class="wrap">
+      <h2 id="ov-h" class="sr">Overview</h2>
+      <dl class="overview">
+        <div><dt>Product</dt><dd>Amazon Business, Amazon's store for business buyers</dd></div>
+        <div><dt>My role</dt><dd>UX Writer, owning all content for the flow and its emails</dd></div>
+        <div><dt>Team</dt><dd>Product Manager, UX Designer, and UX Researcher</dd></div>
+        <div><dt>Users</dt><dd>Admins at German public sector organizations</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="problem" aria-labelledby="pr-h" style="padding-top:0">
+    <div class="wrap two">
+      <div>
+        <h2 id="pr-h">Nobody likes taxes, and these came with a new vocabulary</h2>
+        <p>Germany requires suppliers to public bodies to send invoices in a machine-readable format called XRechnung. To buy on Amazon Business, a public sector admin had to set up three things on their own:</p>
+        <ol class="steps">
+          <li>Declare that they're a public body that needs e-invoices</li>
+          <li>Add their tax registration</li>
+          <li>Add a routing ID and an email for e-invoices</li>
+        </ol>
+        <p style="margin-top:20px">The work happened at the hi-fi design stage, on a tight turnaround before launch. The legal requirements were fixed, so I couldn't remove a single field. What I could change was how each step explained itself.</p>
+      </div>
+      <div>
+        <h3>Examples of the complex terms admins faced</h3>
+        <dl class="gloss">
+          <div><dt>XRechnung</dt><dd>Germany's standard for e-invoices to public administration, sent as an XML file.</dd></div>
+          <div><dt>Leitweg-ID</dt><dd>A routing ID that sends each e-invoice to the right office.</dd></div>
+          <div><dt>Peppol</dt><dd>A network that delivers e-invoices directly to customers' systems.</dd></div>
+          <div><dt>VAT</dt><dd>A tax charged at each step of the supply chain. Businesses reclaim what they pay on purchases.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="flow" aria-labelledby="fl-h" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="fl-h">The flow in context</h2>
+      <p class="note">Select an image to see it larger.</p>
+      <div class="shots">
+        <figure>
+          <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/xr-tax-registration-v2.webp" width="1348" height="920" loading="lazy" alt="Amazon Business tax registration page. An admin picks Germany as the country of registration and checks a box declaring that the organization is subject to public procurement law and accepts XRechnung. Below it is the VAT registration number field, with a checkbox for admins who don't have one. Both sections are highlighted."></button>
+          <figcaption>Steps 1 and 2 happen on one page: admins check the box to declare they're a public body, then add their tax registration.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/xr-alert-email.webp" width="1304" height="638" loading="lazy" alt="Tax registration page after saving. A highlighted orange alert at the top says Germany XRechnung configuration required, with a link to enter XRechnung information. An email notification about e-invoicing appears in the corner of the screen."></button>
+          <figcaption>If admins stop after step 2, a page alert and an email bring them back to finish setup.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/xr-leitweg-id.webp" width="1168" height="740" loading="lazy" alt="Germany XRechnung setup page. It explains that XRechnung is sent by email or to an invoice receipt platform, then asks for a Leitweg-ID and an email address, with Save and Cancel buttons."></button>
+          <figcaption>Step 3: entering the Leitweg-ID and the email for e-invoices</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="band" id="round1" aria-labelledby="r1-h">
+    <div class="wrap">
+      <h2 id="r1-h">Round 1: content changes before testing</h2>
+      <p>Redrawn from the real designs for readability, with the same words.</p>
+
+      <article class="decision" aria-labelledby="d1">
+        <h3 id="d1">1. Spell out the consequences instead of hinting at them</h3>
+        <p class="why">Some admins don't have a VAT number yet. The old dialog packed the risks into one sentence. I turned them into a short list people can scan, and added the consequence the old copy left out: the address wouldn't be saved.</p>
+        <div class="ba">
+          <figure class="before"><figcaption>Before</figcaption>
+            <div class="stage"><div class="ui">
+              <h4>Add tax registration without a VAT registration number?</h4>
+              <p>You won't be able to claim your VAT on tax returns and your tax calculation might be inaccurate. If you currently don't have a VAT number, you can add it later on this page.</p>
+              <div class="acts"><span>Continue</span><span>Cancel</span></div>
+            </div></div>
+          </figure>
+          <figure class="after"><figcaption>After</figcaption>
+            <div class="stage"><div class="ui">
+              <h4>Continue adding tax registration without a VAT registration number?</h4>
+              <p>Without a VAT registration number</p>
+              <ul><li>You won't be able to claim your VAT on tax returns</li><li>Your tax calculation might be inaccurate</li><li><mark>Your address won't be saved</mark></li></ul>
+              <p>If you currently don't have a VAT number, you can add it later on this page.</p>
+              <div class="acts"><span>Continue</span><span>Cancel</span></div>
+            </div></div>
+          </figure>
+        </div>
+      </article>
+      <article class="decision" aria-labelledby="d2">
+        <h3 id="d2">2. Turn the reminder email into a call to action</h3>
+        <p class="why">Admins who skipped the last step got an email. The old one opened with a rule and a block, and sent people to the help center. I rewrote the subject line to say what to do, added one clear button, and listed what changes until they finish, including how they can still buy in the meantime.</p>
+        <div class="ba">
+          <figure class="before"><figcaption>Before</figcaption>
+            <div class="stage"><div class="ui">
+              <p class="subj">Amazon Business - Germany e-invoicing configuration required</p>
+              <p>Dear customer,</p>
+              <p>In order to receive e-invoices in Germany, you must provide delivery email address and Leitweg-IDs. In order to ensure that your invoices are compliant, we have blocked items that are not eligible for e-invoices. For more information, please visit our <a href="#d2">help center</a>.</p>
+            </div></div>
+          </figure>
+          <figure class="after"><figcaption>After</figcaption>
+            <div class="stage"><div class="ui">
+              <p class="subj"><mark>Action required: Provide XRechnung information to receive compliant e-invoices</mark></p>
+              <p>Dear valued customer,</p>
+              <p>To ensure you receive compliant e-invoices, we need your XRechnung information. This applies to transactions paid on term using Pay by Invoice.</p>
+              <span class="cta">Enter XRechnung information</span>
+              <p><b>Important information</b></p>
+              <ul>
+                <li>We'll ask for your Leitweg-ID and e-invoices email</li>
+                <li>We've restricted items not eligible for e-invoices to maintain compliance</li>
+                <li>Your Pay by Invoice option is temporarily paused until we receive this information</li>
+                <li><mark>You can still make purchases using credit cards and direct debit</mark>, but will receive standard (PDF) invoices</li>
+              </ul>
+            </div></div>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band about" id="research" aria-labelledby="re-h">
+    <div class="wrap two">
+      <div>
+        <h2 id="re-h">Testing showed people could finish setup, but struggled to change it later</h2>
+        <p>Our researcher tested the flow, including my first round of content changes, with six setup tasks. Most participants finished most tasks and said the flow was easy to use and met their needs.</p>
+        <p>Two tasks stood out: <mark>checking the information saved for a group</mark> and <mark>removing a tax status</mark>. That finding led to the first change in round 2.</p>
+      </div>
+      <div class="bars" role="list" aria-label="Usability study results">
+        <div class="bar" role="listitem">
+          <div class="t"><span>Tasks completed, average per participant</span><b>70%</b></div>
+          <div class="track"><div class="fill" style="width:70%"></div></div>
+        </div>
+        <div class="bar" role="listitem">
+          <div class="t"><span>Tasks at least partly completed</span><b>93%</b></div>
+          <div class="track"><div class="fill" style="width:93%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="round2" aria-labelledby="r2-h">
+    <div class="wrap">
+      <h2 id="r2-h">Round 2: changes after testing</h2>
+      <p>Before launch, I made a second round of changes, starting with the gap the study found.</p>
+
+      <article class="decision" aria-labelledby="d3">
+        <h3 id="d3">3. Name each job instead of hiding it behind two links</h3>
+        <p class="why">In testing, admins struggled to check a group's saved information or remove a tax status. Both jobs sat behind two links, Manage and Delete, that didn't say what they'd open. I replaced them with one Actions menu that names each job: Edit tax information, Manage XRechnung, Change tax status, and Delete tax information.</p>
+        <figure class="shot-wide">
+          <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/xr-actions-menu.webp" width="1720" height="620" loading="lazy" alt="Before and after of the tax registration table. Before, the Edit column has two links, Manage and Delete. After, each row has an Actions menu listing Edit tax information, Manage XRechnung, Change tax status, and Delete tax information."></button>
+        </figure>
+      </article>
+      <article class="decision" aria-labelledby="d4">
+        <h3 id="d4">4. Replace internal jargon with what the customer can now do</h3>
+        <p class="why">When an organization said it no longer needed e-invoices, a page alert at the top of the tax registration page used an internal acronym that customers wouldn't recognize. I rewrote the headline around the benefit, explained it in their words, and pointed the link at the setting they'd actually change.</p>
+        <div class="ba">
+          <figure class="before"><figcaption>Before</figcaption>
+            <div class="stage"><div class="ui alert">
+              <h4>Eligible for non-IBA item purchases</h4>
+              <p>Because your group is no longer subject to public procurement law, you can allow purchases of non-IBA items if you <a href="#d4">remove the blocking policy</a></p>
+            </div></div>
+          </figure>
+          <figure class="after"><figcaption>After</figcaption>
+            <div class="stage"><div class="ui alert">
+              <h4><mark>You can now allow purchasing of products sold and invoiced by third-party sellers</mark></h4>
+              <p>Because you declared that your organization is no longer subject to public procurement law and doesn't require XRechnung, you can now allow purchasing of items sold by third-party marketplace sellers if you <a href="#d4">change your buying policy</a>.</p>
+            </div></div>
+          </figure>
+        </div>
+      </article>
+      <article class="decision" aria-labelledby="d5">
+        <h3 id="d5">5. Split one checkbox into two separate facts</h3>
+        <p class="why">One checkbox asked admins to confirm two things at once: that their organization follows public procurement law, and that it accepts XRechnung. Those aren't always true together, and businesses in Germany would soon need the same choice. Splitting them let each customer answer honestly, and made room for the next launch.</p>
+        <div class="ba">
+          <figure class="before"><figcaption>Before</figcaption>
+            <div class="stage"><div class="ui">
+              <p><b>Country of registration:</b> Germany</p>
+              <div class="cb">My organization is subject to public procurement law and accepts XRechnung</div>
+              <p class="hint">Your Leitweg-ID is required. You'll be prompted to add it as part of your XRechnung information after adding tax registration.</p>
+            </div></div>
+          </figure>
+          <figure class="after"><figcaption>After</figcaption>
+            <div class="stage"><div class="ui">
+              <p><b>Country of registration:</b> Germany</p>
+              <div class="cb">My organization is subject to public procurement law</div>
+              <div class="cb">My organization accepts XRechnung</div>
+              <p class="hint">Your Leitweg-ID is required. You'll be prompted to add it as part of your XRechnung information after adding tax registration. <mark>Amazon Business currently only supports XRechnung.</mark></p>
+            </div></div>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" id="outcome" aria-labelledby="ou-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="callout">
+        <h2 id="ou-h">Outcome</h2>
+        <p>The flow launched for German public sector customers and opened about $35M in projected first-year sales. Customers made more than 8,000 registrations across 668 organizations.</p>
+        <p>We built it knowing more countries would follow, with Germany B2B, Poland, France, and Belgium planned next. The split declaration checkbox was written with those launches in mind.</p>
+      </div>
+      <div class="decision next">
+        <a class="btn"  href="./#work">← Back to all work</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Raf Miastkowski</span>
+  </div>
+</footer>
+<dialog id="lightbox" aria-label="Enlarged image">
+  <button type="button" class="close" id="lb-close">Close</button>
+  <img id="lb-img" src="" alt="">
+</dialog>
+<script>
+{
+  const d=document.getElementById('lightbox'),im=document.getElementById('lb-img');
+  const unzoom=()=>{d.classList.remove('zoomed');im.style.width='';};
+  document.querySelectorAll('button.zoom').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');im.src=s?s.src:b.dataset.src;im.alt=s?s.alt:b.dataset.alt;unzoom();d.classList.toggle('tall','tall' in b.dataset);d.showModal();d.scrollTop=0;}));
+  im.addEventListener('click',e=>{
+    if(d.classList.contains('zoomed')){unzoom();return;}
+    const r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+    d.classList.add('zoomed');im.style.width=(r.width*2)+'px';
+    requestAnimationFrame(()=>{const n=im.getBoundingClientRect();d.scrollLeft+=n.left+fx*n.width-d.clientWidth/2;d.scrollTop+=n.top+fy*n.height-d.clientHeight/2;});
+  });
+  document.getElementById('lb-close').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close();});
+  d.addEventListener('close',unzoom);
+}
+</script>
+</body>
+</html>
