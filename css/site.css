@@ -228,3 +228,34 @@ dialog#lightbox.zoomed .close{position:sticky;top:0;left:0;z-index:1}
 dialog#lightbox.zoomed .close,dialog#lightbox.tall .close{position:fixed;top:calc(3vh + 14px);right:calc(2vw + 18px);margin:0;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 dialog#lightbox.tall:not(.zoomed) img{margin-top:56px}
 dialog#lightbox.zoomed .close,dialog#lightbox.tall .close{width:auto;left:auto;display:inline-block}
+.skillmap{margin-top:20px;display:grid;gap:18px}
+.skillmap .core{justify-self:start;background:var(--ink);color:#fff;border-radius:16px;padding:16px 20px;display:grid;gap:4px;max-width:520px;position:relative}
+.skillmap .core span{color:#d9dde4;font-size:15px}
+.skillmap .refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;border-top:3px solid var(--orange);padding-top:18px}
+.skillmap .refs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:4px;align-content:start}
+.skillmap .refs span{font-size:15px;color:var(--muted)}
+.skillmap .refs em{font-style:normal;font-size:13px;font-weight:700;color:var(--accent)}
+.callout.firsts{padding:24px 26px}
+.callout.firsts h3{margin-top:0}
+.callout.firsts ol{margin:8px 0 0;padding-left:22px}
+.callout.firsts li{margin:6px 0}
+table.say .sub{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+table.say td:last-child{color:#a3261b}
+#cards table.say td:first-child{width:62%}
+.chatmock{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px;font-size:14px;line-height:1.5;box-shadow:0 18px 36px -24px rgba(60,40,10,.4)}
+.chatmock p{margin:0}
+.chatmock .agent{display:grid;gap:8px}
+.chatmock .user{justify-self:end;background:#eef1f5;border-radius:14px 14px 4px 14px;padding:8px 14px;font-weight:500}
+.chatmock .status{font-size:15px}
+.chatmock .status span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#0b6b4f;color:#fff;font-size:12px}
+.chatmock a{color:#1f58c7}
+.chatmock .pills{display:flex;flex-wrap:wrap;gap:8px}
+.chatmock .pills span{border:1px solid #c9ced8;border-radius:999px;padding:4px 12px;font-weight:500}
+.ui.acard{display:grid;gap:8px;box-shadow:none}
+.ui.acard h4{margin:0}
+.ui.acard .warn{background:#fff6e0;border:1px solid #f1d28a;border-radius:8px;padding:8px 10px;font-size:13px}
+.ui.acard .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ui.acard .btns span{padding:6px 12px;border-radius:999px;font-weight:600;font-size:13px}
+.ui.acard .ghost{margin-right:auto;color:#1f58c7;padding-left:0!important}
+.ui.acard .sec{border:1px solid #c9ced8}
+.ui.acard .pri{background:#ffd04d}

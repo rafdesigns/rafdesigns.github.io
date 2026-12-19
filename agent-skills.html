@@ -48,6 +48,7 @@
     <a href="#what">What it does</a>
     <a href="#how">How it works</a>
     <a href="#rules">The rules</a>
+    <a href="#cards">Action cards</a>
     <a href="#adoption">Adoption</a>
     <a href="#advisor">Research advisor</a>
     <a href="#pages">Landing pages</a>
@@ -92,6 +93,23 @@
         <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/cxd-what-prompt.webp" width="1400" height="825" loading="lazy" alt="Two sections of the CxD Agent landing page. What it does: Check reviews conversation copy against the CxD rules, Write writes new agent replies, and Full spec turns a BRD or requirements doc into a full spec. How to prompt Kiro: nothing to memorize, hand Kiro what you have, with four plain requests like Check this and Write the replies for this flow."></button>
         <figcaption>From the CxD Agent landing page. Internal tool names are blurred.</figcaption>
       </figure>
+      <div class="two" style="margin-top:36px">
+        <div>
+          <h3>Check mode respects the writer</h3>
+          <p>When someone hands it a draft, a screenshot, or a prototype, it reports what breaks the rules instead of quietly rewriting their work. Findings come in three groups:</p>
+          <ul class="plain">
+            <li><b>Violations:</b> breaks a stated rule, with the rule cited</li>
+            <li><b>Worth considering:</b> fine as written, but another option fits better</li>
+            <li><b>Needs a decision:</b> depends on context the copy doesn't carry</li>
+          </ul>
+          <p>It only rewrites when asked. And thin findings are a real result: copy that already follows the rules gets a short report, not padding.</p>
+        </div>
+        <div>
+          <h3>Write mode matches the ask</h3>
+          <p>Most requests are quick: a sentence or a few sample questions. So the default is just the agent's replies, with a short note only when a design decision matters, like a confirmation step.</p>
+          <p>A full requirements doc gets a full spec instead: response format, tone, confirmation level, escalation, a sample reply, error handling, and what the agent should remember, for every requirement.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -103,50 +121,102 @@
         <li><b>Fill the gaps honestly.</b> It labels any requirement it had to guess, so readers know it wasn't in the source.</li>
         <li><b>Ask only what changes the design.</b> Can the action be undone? Is it financial or sensitive? What can go wrong? If it shouldn't stop, it states its assumption and keeps going.</li>
         <li><b>Write.</b> It follows our rules for response formats, tone, confirmations, and when to hand off to a person.</li>
-        <li><b>Check its own work.</b> A 15-point self-check finds rule breaks and fixes them before anyone sees the draft.</li>
+        <li><b>Check its own work.</b> A 22-point self-check finds rule breaks and fixes them before anyone sees the draft.</li>
       </ol>
-      <p class="note" style="margin-top:18px">People can review the output in groups, approving or editing as they go, or run the whole thing end to end.</p>
+      <h3 style="margin-top:44px">How the skill is built</h3>
+      <p>One main file holds the two modes, the inputs, and the self-check. Five reference files load only when the work calls for them, so a quick request reads just what it needs.</p>
+      <div class="skillmap" role="img" aria-label="Diagram: the main skill file connects to five reference files. Designer rules, read for every reply. Payments, read for payments and lending work. Action cards, read when a reply needs one. Page names, read when a reply links to a page. Saving specs, read only when a spec is saved to the team's workspace.">
+        <div class="core"><b>Main skill file</b><span>Check and Write modes, inputs, 22-point self-check</span></div>
+        <div class="refs">
+          <div><b>Designer rules</b><span>Formats, tone, confirmations, escalation, writing rules</span><em>Every reply</em></div>
+          <div><b>Payments</b><span>Terms, table formats, worked examples</span><em>Payments work</em></div>
+          <div><b>Action cards</b><span>Titles, buttons, help text, status updates</span><em>When a reply needs one</em></div>
+          <div><b>Page names</b><span>Exact names of about 30 pages, and which to link</span><em>When a reply links a page</em></div>
+          <div><b>Saving specs</b><span>Steps for the team's design workspace</span><em>Only when saving</em></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="band" id="rules" aria-labelledby="ru-h">
     <div class="wrap">
       <h2 id="ru-h">The rules inside it</h2>
-      <p>The self-check is where the content design lives. Each rule has a right and a wrong example, so the agent can fix its own drafts. Here are 6 of the 15.</p>
+      <p>The self-check is where the content design lives. Each rule has a right and a wrong example, so the agent can fix its own drafts. It grew from 15 rules to 22 as teammates used it.</p>
+      <div class="two" style="align-items:start;margin-top:8px">
+        <div class="callout firsts">
+          <h3>Check these first</h3>
+          <p>Testing showed which rules the agent missed most, so those now run before the rest:</p>
+          <ol>
+            <li>The lead-in fits every suggested reply under it</li>
+            <li>Comparisons use grouped bullets that show what's different, not a table</li>
+            <li>A limit stays on the bullet it applies to</li>
+            <li>Goal first, then the action: "To see all your payments, go to Your invoices."</li>
+            <li>"$X of $Y" balances appear only in tables and detail views</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Page names: never guess</h3>
+          <p>A separate file lists the exact names of Amazon Business pages and which one to link for each task. If a page isn't on the list, the agent doesn't guess. It writes the link and flags the name for the designer to check.</p>
+          <h3 style="margin-top:24px">Domain rules on top</h3>
+          <p>A payments file adds terminology, table formats, and worked examples, like how to show a payment applied across several invoices. Other teams can add their own file for their domain.</p>
+        </div>
+      </div>
+      <p style="margin-top:36px">Here are 7 of the 22 rules. Suggested replies are the tappable prompts at the end of an agent's message.</p>
       <div class="rtable" role="table" aria-label="Self-check rules">
         <div class="rrow head" role="row"><span role="columnheader">Rule</span><span role="columnheader">Right</span><span role="columnheader">Wrong</span></div>
-        <div class="rrow" role="row"><span role="cell"><b>Buttons start with a lead-in.</b> Each button group has one plain sentence before it, so it reads clearly with a screen reader.</span><span role="cell" class="ok">Do you want to:</span><span role="cell" class="no">Buttons with no lead-in, or buttons inside a sentence</span></div>
-        <div class="rrow" role="row"><span role="cell"><b>No amounts or account names in buttons.</b> Details go in the message.</span><span role="cell" class="ok">[Use default account]</span><span role="cell" class="no">[Use Savings ****7893]</span></div>
-        <div class="rrow" role="row"><span role="cell"><b>Navigation is a link, not a button.</b></span><span role="cell" class="ok">For full details, go to the disbursement page.</span><span role="cell" class="no">[Go to disbursement page]</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Suggested replies need a lead-in.</b> One conversational sentence that fits every reply under it, so it reads clearly with a screen reader.</span><span role="cell" class="ok">Want to apply a payment, or filter by status?</span><span role="cell" class="no">Do you want to:</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>No amounts or account names in suggested replies.</b> Details go in the message.</span><span role="cell" class="ok">[Use default account]</span><span role="cell" class="no">[Use Savings ****7893]</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Goal first, then the link.</b> Navigation is a link, never a suggested reply.</span><span role="cell" class="ok">To see all your payments, go to Your invoices.</span><span role="cell" class="no">You can view them using the link</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Name the item, not the ID.</b></span><span role="cell" class="ok">Payment: ACH384729156</span><span role="cell" class="no">Payment ID: ACH384729156</span></div>
         <div class="rrow" role="row"><span role="cell"><b>One word for one action.</b> The agent "applies" payments. "Allocation" appears only where it mirrors a label in the UI.</span><span role="cell" class="ok">Payment applied</span><span role="cell" class="no">Payment allocated</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>No directional language.</b> Screen readers and small screens don't share a layout.</span><span role="cell" class="ok">the payment list</span><span role="cell" class="no">the list above</span></div>
         <div class="rrow" role="row"><span role="cell"><b>Device-neutral verbs.</b></span><span role="cell" class="ok">Select Confirm</span><span role="cell" class="no">Click Confirm</span></div>
-        <div class="rrow" role="row"><span role="cell"><b>Plain on and off.</b></span><span role="cell" class="ok">Turn on autopay</span><span role="cell" class="no">Enable autopay</span></div>
       </div>
+      <p class="note" style="margin-top:18px">In the second version, I added more rules based on how Amazon Business Assistant behaves in production. Teammates' drafts needed less tweaking before they went to the agent team.</p>
+    </div>
+  </section>
 
-      <div class="two" style="margin-top:44px;align-items:start">
-        <div>
-          <h3>Domain rules on top</h3>
-          <p>A separate payments file adds terminology, table formats, and worked examples, like how to show a payment applied across several invoices. Other teams can add their own file for their domain.</p>
-          <p>In the second version, I added more rules based on how Amazon Business Assistant behaves in production, plus guidance for its action card components. Teammates' drafts needed less tweaking before they went to the agent team.</p>
-        </div>
-        <figure class="mockfig">
-          <div class="ui reply">
-            <h4>Apply payment</h4>
-            <p><b>Payment #:</b> ACH384729156 (ACH)<br><b>Date:</b> Mar 15, 2026<br><b>Unapplied balance:</b> $15,000.00</p>
-            <p><b>Proposed application:</b></p>
-            <table>
-              <thead><tr><th>Reference</th><th>Amount</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td>INV-20260115-4201</td><td>$4,200.00</td><td><span class="due">Past due 10 days</span></td></tr>
-                <tr><td>INV-20260122-3850</td><td>$3,850.00</td><td><span class="due">Past due 8 days</span></td></tr>
-                <tr><td>INV-20260205-2750</td><td>$6,950.00</td><td><span class="due">Past due 6 days</span></td></tr>
-              </tbody>
-            </table>
-            <p><b>Total:</b> $15,000.00</p>
-          </div>
-          <figcaption>A reply in the tool's payments format, from its landing page. Made-up data. Note "Payment #," not "Payment ID."</figcaption>
-        </figure>
+  <section class="band greyband" id="cards" aria-labelledby="ac-h">
+    <div class="wrap two" style="align-items:start">
+      <div>
+        <h2 id="ac-h">Designing action cards</h2>
+        <p>Some actions, like applying a payment, need a deliberate decision. For those, the agent shows an action card: one action, with the details needed to decide. The second version added rules for writing them.</p>
+        <table class="say">
+          <thead><tr><th scope="col">Write</th><th scope="col">Avoid</th></tr></thead>
+          <tbody>
+            <tr><td>Apply payment<br><span class="sub">Titles start with a verb and describe what's about to happen</span></td><td>Payment applied</td></tr>
+            <tr><td>Apply 1 invoice<br><span class="sub">Buttons name the action</span></td><td>Confirm</td></tr>
+            <tr><td>To reverse a payment after it's applied, contact support.<br><span class="sub">Say what's true about undoing it</span></td><td>This action cannot be undone.</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:20px">Two less obvious rules:</p>
+        <ul class="plain">
+          <li><b>The suggested reply that opens a card and the card's button need different words.</b> Both show up in the chat as the user's reply, so the same words would repeat.</li>
+          <li><b>Dismissing isn't a failure.</b> The reply is plain text with no error icon. It says nothing changed and how to pick it back up.</li>
+        </ul>
       </div>
+      <figure class="mockfig">
+        <div class="chatmock">
+          <p class="agent">I found 1 invoice to apply this payment to. Review the details before applying.</p>
+          <div class="ui acard">
+            <h4>Apply payment</h4>
+            <p><b>Payment:</b> ACH384729156 (ACH)<br><b>Date:</b> Mar 15, 2026<br><b>Unapplied balance:</b> $3,200.00</p>
+            <p><b>Proposed application:</b><br><b>INV-20241224-7890:</b> $3,200.00</p>
+            <p><b>Total:</b> $3,200.00</p>
+            <p class="warn">To reverse a payment after it's applied, contact support.</p>
+            <div class="btns"><span class="ghost">Dismiss</span><span class="sec">Adjust</span><span class="pri">Apply 1 invoice</span></div>
+          </div>
+          <p class="user">Apply 1 invoice</p>
+          <div class="agent">
+            <p class="status"><span aria-hidden="true">✓</span> <b>Payment applied</b></p>
+            <p><b>Payment:</b> ACH384729156 (ACH)<br><b>Applied to:</b> 1 invoice totaling $3,200.00</p>
+            <p>To view or edit this payment, go to <a href="#cards">Your invoices</a>.</p>
+            <p>Want to view the details, or apply another payment?</p>
+            <div class="pills"><span>View details</span><span>Apply another</span></div>
+          </div>
+        </div>
+        <figcaption>An action card and its status update, recreated from the skill's example. Made-up data.</figcaption>
+      </figure>
     </div>
   </section>
 
