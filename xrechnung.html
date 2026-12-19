@@ -76,7 +76,7 @@
         <p style="margin-top:20px">The legal requirements were fixed, so I couldn't remove a single field. What I could change was how each step explained itself. The hard part was terminology: admins met words like Leitweg-ID and Peppol, and if they got a step wrong, purchases were blocked.</p>
       </div>
       <div>
-        <h3>Terms the flow had to explain</h3>
+        <h3>Examples of the complex terms admins faced</h3>
         <dl class="gloss">
           <div><dt>XRechnung</dt><dd>Germany's standard for e-invoices to public administration, sent as an XML file.</dd></div>
           <div><dt>Leitweg-ID</dt><dd>A routing ID that sends each e-invoice to the right office.</dd></div>
@@ -90,13 +90,14 @@
   <section class="band" id="flow" aria-labelledby="fl-h" style="padding-top:0">
     <div class="wrap">
       <h2 id="fl-h">The flow in context</h2>
+      <p class="note">Select an image to see it larger.</p>
       <div class="shots">
         <figure>
-          <img src="images/xr-tax-registration.webp" width="1348" height="860" loading="lazy" alt="Amazon Business tax registration page. An admin picks Germany as the country of registration, then sees a checkbox to declare that the organization is subject to public procurement law and accepts XRechnung, followed by the VAT registration number field.">
-          <figcaption>Step 1 and 2: adding a tax registration and declaring public sector status</figcaption>
+          <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/xr-tax-registration.webp" width="1348" height="860" loading="lazy" alt="Amazon Business tax registration page. An admin picks Germany as the country of registration, then sees a checkbox to declare that the organization is subject to public procurement law and accepts XRechnung, followed by the VAT registration number field."></button>
+          <figcaption>Steps 1 and 2 happen on one page: admins add their tax registration, and the highlighted checkbox declares them a public body.</figcaption>
         </figure>
         <figure>
-          <img src="images/xr-leitweg-id.webp" width="1168" height="740" loading="lazy" alt="Germany XRechnung setup page. It explains that XRechnung is sent by email or to an invoice receipt platform, then asks for a Leitweg-ID and an email address, with Save and Cancel buttons.">
+          <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/xr-leitweg-id.webp" width="1168" height="740" loading="lazy" alt="Germany XRechnung setup page. It explains that XRechnung is sent by email or to an invoice receipt platform, then asks for a Leitweg-ID and an email address, with Save and Cancel buttons."></button>
           <figcaption>Step 3: entering the Leitweg-ID and the email for e-invoices</figcaption>
         </figure>
       </div>
@@ -204,7 +205,7 @@
 
       <article class="decision" aria-labelledby="d4">
         <h3 id="d4">4. Replace internal jargon with what the customer can now do</h3>
-        <p class="why">When an organization said it no longer needed e-invoices, an alert used an internal acronym that customers wouldn't recognize. I rewrote the headline around the benefit, explained it in their words, and pointed the link at the setting they'd actually change. The same idea fixed the research finding: the separate Manage and Delete links became one Actions menu that names each job, like Manage XRechnung and Change tax status.</p>
+        <p class="why">When an organization said it no longer needed e-invoices, a page alert at the top of the tax registration page used an internal acronym that customers wouldn't recognize. I rewrote the headline around the benefit, explained it in their words, and pointed the link at the setting they'd actually change. The same idea fixed the research finding: the separate Manage and Delete links became one Actions menu that names each job, like Manage XRechnung and Change tax status.</p>
         <div class="ba">
           <figure class="before"><figcaption>Before</figcaption>
             <div class="stage"><div class="ui alert">
@@ -220,7 +221,7 @@
           </figure>
         </div>
         <figure class="shot-wide">
-          <img src="images/xr-actions-menu.webp" width="1720" height="620" loading="lazy" alt="Before and after of the tax registration table. Before, the Edit column has two links, Manage and Delete. After, each row has an Actions menu listing Edit tax information, Manage XRechnung, Change tax status, and Delete tax information.">
+          <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/xr-actions-menu.webp" width="1720" height="620" loading="lazy" alt="Before and after of the tax registration table. Before, the Edit column has two links, Manage and Delete. After, each row has an Actions menu listing Edit tax information, Manage XRechnung, Change tax status, and Delete tax information."></button>
           <figcaption>The Manage and Delete links became one Actions menu that names each job.</figcaption>
         </figure>
       </article>
@@ -246,5 +247,17 @@
     <span>© 2026 Raf Miastkowski</span>
   </div>
 </footer>
+<dialog id="lightbox" aria-label="Enlarged image">
+  <button type="button" class="close" id="lb-close">Close</button>
+  <img id="lb-img" src="" alt="">
+</dialog>
+<script>
+{
+  const d=document.getElementById('lightbox'),im=document.getElementById('lb-img');
+  document.querySelectorAll('button.zoom').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');im.src=s.src;im.alt=s.alt;d.showModal();}));
+  document.getElementById('lb-close').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close();});
+}
+</script>
 </body>
 </html>
