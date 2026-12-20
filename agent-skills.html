@@ -161,18 +161,19 @@
           <p>A payments file adds terminology, table formats, and worked examples, like how to show a payment applied across several invoices. Other teams can add their own file for their domain.</p>
         </div>
       </div>
-      <p style="margin-top:36px">Here are 7 of the 22 rules. Suggested replies are the tappable prompts at the end of an agent's message.</p>
+      <p style="margin-top:36px">Here are 7 of the 22 rules. Suggested replies (prompt pills, internally) are the tappable prompts at the end of an agent's message.</p>
       <div class="rtable" role="table" aria-label="Self-check rules">
         <div class="rrow head" role="row"><span role="columnheader">Rule</span><span role="columnheader">Right</span><span role="columnheader">Wrong</span></div>
         <div class="rrow" role="row"><span role="cell"><b>Suggested replies need a lead-in.</b> One conversational sentence that fits every reply under it, so it reads clearly with a screen reader.</span><span role="cell" class="ok">Want to apply a payment, or filter by status?</span><span role="cell" class="no">Do you want to:</span></div>
         <div class="rrow" role="row"><span role="cell"><b>No amounts or account names in suggested replies.</b> Details go in the message.</span><span role="cell" class="ok">[Use default account]</span><span role="cell" class="no">[Use Savings ****7893]</span></div>
-        <div class="rrow" role="row"><span role="cell"><b>Goal first, then the link.</b> Navigation is a link, never a suggested reply.</span><span role="cell" class="ok">To see all your payments, go to <u>Your invoices</u>.</span><span role="cell" class="no">You can view them using the link</span></div>
-        <div class="rrow" role="row"><span role="cell"><b>Name the item, not the ID.</b></span><span role="cell" class="ok">Payment: ACH384729156</span><span role="cell" class="no">Payment ID: ACH384729156</span></div>
-        <div class="rrow" role="row"><span role="cell"><b>One word for one action.</b> The agent "applies" payments. "Allocation" appears only where it mirrors a label in the UI.</span><span role="cell" class="ok">Payment applied</span><span role="cell" class="no">Payment allocated</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Goal first, then the link.</b> Suggested replies can't open pages yet, so navigation is always a link.</span><span role="cell" class="ok">To see all your payments, go to <u>Your invoices</u>.</span><span role="cell" class="no">You can view them using the link</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Say why you're asking.</b></span><span role="cell" class="ok">I'll need your order number to look that up.</span><span role="cell" class="no">What's your order number?</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>No filler, and no apologizing for normal things.</b></span><span role="cell" class="ok">Here are your 4 most recent payments:</span><span role="cell" class="no">Great news! I'd be happy to help with that.</span></div>
         <div class="rrow" role="row"><span role="cell"><b>No directional language.</b> Screen readers and small screens don't share a layout.</span><span role="cell" class="ok">the payment list</span><span role="cell" class="no">the list above</span></div>
         <div class="rrow" role="row"><span role="cell"><b>Device-neutral verbs.</b></span><span role="cell" class="ok">Select Confirm</span><span role="cell" class="no">Click Confirm</span></div>
       </div>
-      <p class="note" style="margin-top:18px">In the second version, I added more rules based on how Amazon Business Assistant behaves in production. Teammates' drafts needed less tweaking before they went to the agent team.</p>
+      <p style="margin-top:18px">Two more rules don't fit a right-and-wrong pair but matter most for trust: every failure message says what happened, where things stand now, and what to do next. And the agent never makes up an answer. If it isn't sure, it says so and offers a next step.</p>
+      <p class="note" style="margin-top:12px">In the second version, I added more rules based on how Amazon Business Assistant behaves in production. Teammates' drafts needed less tweaking before they went to the agent team.</p>
     </div>
   </section>
 
