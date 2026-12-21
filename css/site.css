@@ -264,3 +264,4 @@ table.say td:last-child{color:#a3261b}
 .work .body{display:flex;flex-direction:column;flex:1}
 .work .body .more{margin-top:auto;padding-top:6px;align-self:flex-start}
 .work .body .pill{align-self:flex-start}
+svg.ext{display:inline-block;vertical-align:-1px;margin-left:5px}
