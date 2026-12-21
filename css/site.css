@@ -288,3 +288,12 @@ table.say.cols td:first-child{width:38%}
 @media(max-width:480px){.chatmock .mt{font-size:12px}.chatmock .mt td,.chatmock .mt th{padding-right:5px}}
 table.say.neutral td:last-child{color:var(--ink)}
 .gloss.secondary{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:14px}
+.chat .tag{background:none;color:#6b7280;padding:0;display:block;border-radius:0}
+.chat table.mt{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+.chat .mt th{text-align:left;font-weight:600;border-bottom:1px solid #d8dbe3;padding:3px 6px 3px 0}
+.chat .mt td{border-bottom:1px solid #eceef2;padding:5px 6px 5px 0;vertical-align:top}
+.chat .mt .n{text-align:right;white-space:nowrap}
+.chat .mt small{display:block;color:#5c6170}
+.chat .b u{color:#1f58c7}
+.chat .row .b:has(table){max-width:90%}
+@media(max-width:480px){.chat table.mt{font-size:11.5px}.chat .mt td,.chat .mt th{padding-right:4px}.chat .mt td:first-child{white-space:nowrap}.chat .mt .n{white-space:normal}}
