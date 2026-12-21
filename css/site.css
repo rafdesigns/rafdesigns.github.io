@@ -259,3 +259,8 @@ table.say td:last-child{color:#a3261b}
 .ui.acard .ghost{margin-right:auto;color:#1f58c7;padding-left:0!important}
 .ui.acard .sec{border:1px solid #c9ced8}
 .ui.acard .pri{background:#ffd04d}
+.work .more{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:5px;justify-self:start}
+.work:hover .more{text-decoration-thickness:3px}
+.work .body{display:flex;flex-direction:column;flex:1}
+.work .body .more{margin-top:auto;padding-top:6px;align-self:flex-start}
+.work .body .pill{align-self:flex-start}
