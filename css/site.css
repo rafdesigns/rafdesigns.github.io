@@ -287,3 +287,4 @@ table.say.cols td:first-child{width:38%}
 .bdg.f{background:#fde2e0;color:#a3261b}.bdg.a{background:#dff3ea;color:#0b6b4f}.bdg.u{background:#fff1d6;color:#7a4a00}
 @media(max-width:480px){.chatmock .mt{font-size:12px}.chatmock .mt td,.chatmock .mt th{padding-right:5px}}
 table.say.neutral td:last-child{color:var(--ink)}
+.gloss.secondary{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:14px}
