@@ -365,7 +365,7 @@ table.scores thead th[rowspan]{vertical-align:top;color:var(--ink);font-size:13p
 .howbtn{align-self:flex-start;margin-top:auto;min-height:44px;padding:0 18px;border-radius:999px;border:0;box-shadow:inset 0 0 0 2px var(--ink);background:#fff;color:var(--ink);font:700 15px "Figtree",sans-serif;cursor:pointer}
 .howbtn:hover{background:var(--soft)}
 .howbtn:focus-visible,.howdlg .x:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.howdlg{border:0;border-radius:22px;padding:0;width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 48px);color:var(--ink);box-shadow:0 40px 80px -30px rgba(20,15,5,.5)}
+.howdlg{border:0;background:#fff;color-scheme:light;border-radius:22px;padding:0;width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 48px);color:var(--ink);box-shadow:0 40px 80px -30px rgba(20,15,5,.5)}
 .howdlg::backdrop{background:rgba(22,29,38,.55)}
 .dlg-in{padding:28px 32px 32px;position:relative}
 .howdlg h3{margin:4px 48px 8px 0;font-size:22px}
