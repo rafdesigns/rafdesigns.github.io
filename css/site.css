@@ -314,3 +314,4 @@ table.scores thead .hl{background:#ffe2c2;color:var(--ink)}
 table.scores thead tr:first-child>*{border-bottom:0;padding-bottom:2px}
 table.scores thead .grp{color:var(--ink);font-size:13px;border-bottom:2px solid var(--line)}
 table.scores thead tr:first-child td{background:var(--soft)}
+table.scores thead th[rowspan]{vertical-align:top;color:var(--ink);font-size:13px;padding-top:10px}
