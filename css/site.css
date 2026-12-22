@@ -388,3 +388,7 @@ table.scores thead th[rowspan]{vertical-align:top;color:var(--ink);font-size:13p
 .certs li a:hover{color:var(--blue);text-decoration:underline}
 .certs li a .ext{margin-left:5px;vertical-align:-1px;color:var(--blue)}
 .certs .nw{white-space:nowrap;display:inline;font-size:inherit;color:inherit;margin:0;font-weight:inherit}
+.certs-wrap{grid-column:1/-1}
+.certs-wrap .certs-h{margin-top:0}
+.certs-wrap .certs{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.about .wrap{row-gap:36px}
