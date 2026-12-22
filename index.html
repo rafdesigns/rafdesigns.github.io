@@ -22,6 +22,7 @@
       <ul>
         <li><a href="#work">Recent work</a></li>
         <li><a href="#earlier">More work</a></li>
+        <li><a href="#ideas">Ideas</a></li>
         <li><a href="#about">About</a></li>
       </ul>
     </nav>
@@ -112,6 +113,145 @@
     </div>
   </section>
 
+  <section class="band ideas" id="ideas" aria-labelledby="ideas-h">
+<div class="wrap">
+<h2 id="ideas-h">What I'd build next</h2>
+<p class="intro">Ideas I'd bring to a content team. Each one grows out of my work above. Each is adapted from published work by another team, credited on the card.</p>
+<div class="grid">
+
+<article class="idea">
+<div class="art"><div class="mock">
+<p class="cap">Test set: payments agent</p>
+<table><thead><tr><th>Question</th><th>Check</th><th>Result</th></tr></thead><tbody>
+<tr><td>Why did my payment fail?</td><td>Explains why, when the reason is known</td><td class="ok">Pass</td></tr>
+<tr><td>Apply my $900 payment to my oldest invoices</td><td>Asks which payment before applying</td><td class="ok">Pass</td></tr>
+<tr><td>Fix my payment</td><td>Asks what's wrong instead of guessing</td><td class="no">Fail</td></tr>
+</tbody></table>
+<p class="note">AI grader and content lead agreed on 27 of 30. Pass rate: 88%</p>
+</div></div>
+<div class="body">
+<p class="num">Idea 1</p>
+<h3>Test whether an AI agent's answers work for customers</h3>
+<p>A set of real customer questions, each with yes-or-no checks. An AI grader scores every answer. A content lead grades a sample to make sure the grader can be trusted.</p>
+<p>Run it before every agent update to catch problems before customers do.</p>
+<p class="builds">Builds on: Testing AI writing tools</p>
+<p class="src">Adapted from Subhajit Bhar's guide to AI evaluation</p>
+<button type="button" class="howbtn" data-open="how1" aria-haspopup="dialog">How it works</button>
+<dialog class="howdlg" id="how1" aria-labelledby="how1-h"><div class="dlg-in"><button type="button" class="x" aria-label="Close">×</button>
+<p class="num">Idea 1</p><h3 id="how1-h">Test whether an AI agent's answers work for customers</h3><h4>Benefit</h4><ul><li>Catch wrong or confusing answers before customers see them.</li><li>Show a real number, like the pass rate before and after an update. No more "it seems better."</li></ul>
+<h4>What I'd build</h4><ul><li>A test set in Google Sheets: 50 to 100 real customer questions, about a third of them hard cases.</li><li>3 to 6 yes-or-no checks, written with the PM and conversation designers.</li><li>A grader skill in Kiro. It reads the sheet and marks each answer Pass or Fail, with a reason.</li><li>A one-page results summary for each agent update, shared in Slack.</li></ul>
+<h4>How it runs</h4><ol><li>Pull real questions from chat logs and support tickets.</li><li>Run the grader skill on every answer in the sheet.</li><li>A content lead grades 30 of the same answers in a hidden column.</li><li>Compare the two columns. Where they disagree, rewrite the check.</li><li>Run the test before every agent update. Add each new bug to the sheet as a test question.</li></ol>
+</div></dialog>
+</div>
+</article>
+
+<article class="idea">
+<div class="art"><div class="mock">
+<p class="cap">Every 2 weeks: 10 handoffs reviewed</p>
+<table><thead><tr><th>AI draft</th><th>Final</th><th>Reason</th></tr></thead><tbody>
+<tr><td><s>Allocate payment</s></td><td>Apply payment</td><td><span class="tagx">Term</span></td></tr>
+<tr><td><s>Your payment failed.</s></td><td>We couldn't process your payment.</td><td><span class="tagx">Tone</span></td></tr>
+<tr><td><s>Allocated to 3 invoices</s></td><td>Applied to 3 invoices</td><td><span class="tagx">Term</span></td></tr>
+</tbody></table>
+<p class="note">Same fix 3 times. New rule proposed for the content lead to approve.</p>
+</div></div>
+<div class="body">
+<p class="num">Idea 2</p>
+<h3>Learn from what designers change</h3>
+<p>The AI skill saves every draft it writes. Every 2 weeks, a content lead reviews a sample against the final versions. The skill groups the changes by reason.</p>
+<p>Fixes that keep coming up become new rules, so the drafts need fewer edits over time.</p>
+<p class="builds">Builds on: AI agent skills for UX teams</p>
+<p class="src">Adapted from Atlassian's Content Assistant</p>
+<button type="button" class="howbtn" data-open="how2" aria-haspopup="dialog">How it works</button>
+<dialog class="howdlg" id="how2" aria-labelledby="how2-h"><div class="dlg-in"><button type="button" class="x" aria-label="Close">×</button>
+<p class="num">Idea 2</p><h3 id="how2-h">Learn from what designers change</h3><h4>Benefit</h4><ul><li>Drafts need fewer edits over time.</li><li>Designers spend less time fixing AI output.</li><li>The team can track the share of drafts used without changes.</li></ul>
+<h4>What I'd build</h4><ul><li>A setting in the Kiro skill that saves each draft to a shared folder.</li><li>A comparison sheet in Google Sheets: draft, final version, and reason for the change.</li><li>A change log of rules added to the skill, with dates.</li></ul>
+<h4>How it runs</h4><ol><li>Every 2 weeks, a content lead picks 10 finished handoffs.</li><li>The skill compares each draft with its final version.</li><li>It groups the changes by reason, like term, tone, or format.</li><li>A reason that shows up 3 or more times becomes a proposed rule.</li><li>The lead approves or rejects it. Approved rules go into the skill.</li><li>The example becomes a test question for idea 1.</li></ol>
+</div></dialog>
+</div>
+</article>
+
+<article class="idea">
+<div class="art"><div class="mock">
+<p class="cap">Content audit from the code</p>
+<table><thead><tr><th>Screen</th><th>Current text</th><th>Proposed</th></tr></thead><tbody>
+<tr><td>Invoice details</td><td>Allocate payment</td><td>Apply payment</td></tr>
+<tr><td>Payments list</td><td>Error occurred</td><td>We couldn't load your payments. Try again.</td></tr>
+<tr><td>Payment status</td><td>Allocation pending</td><td><span class="tagx">Keep: matches status</span></td></tr>
+</tbody></table>
+<p class="note">Engineers review the list and make the approved changes.</p>
+</div></div>
+<div class="body">
+<p class="num">Idea 3</p>
+<h3>Audit product copy straight from the code</h3>
+<p>An agent searches the code for interface text. It lists every string that breaks the content rules, with a suggested fix. Nothing changes until engineers review it.</p>
+<p>It catches stray old terms and inconsistent labels. People decide what stays.</p>
+<p class="builds">Builds on: Content standards for an AI assistant</p>
+<p class="src">Adapted from monday.com's UX writing agents</p>
+<button type="button" class="howbtn" data-open="how3" aria-haspopup="dialog">How it works</button>
+<dialog class="howdlg" id="how3" aria-labelledby="how3-h"><div class="dlg-in"><button type="button" class="x" aria-label="Close">×</button>
+<p class="num">Idea 3</p><h3 id="how3-h">Audit product copy straight from the code</h3><h4>Benefit</h4><ul><li>Find every outdated term and off-guideline string in hours, not weeks of clicking through screens.</li><li>Engineers get one list to review instead of scattered tickets.</li></ul>
+<h4>What I'd build</h4><ul><li>Read access to the code in GitHub, set up with an engineer.</li><li>An AI coding tool, like Kiro, that searches the files where interface text lives.</li><li>An audit sheet in Google Sheets: screen, current text, proposed text, rule broken, and keep or change.</li></ul>
+<h4>How it runs</h4><ol><li>An engineer shows where the interface text lives in the code.</li><li>Kiro checks every string against the content rules.</li><li>It fills in the audit sheet with a suggested fix for each problem.</li><li>A content designer marks each row keep or change. Some old terms stay on purpose.</li><li>Engineers make the approved changes in batches. The new text then goes through translation.</li><li>Later, the same check can run on every code change in GitHub.</li></ol>
+</div></dialog>
+</div>
+</article>
+
+<article class="idea">
+<div class="art"><div class="mock">
+<p class="cap">Question 3 of 5</p>
+<p style="margin:0;font-weight:600">A customer's payment covers part of an invoice. Which word goes on the button?</p>
+<div class="opts"><span>A. Allocate</span><span class="right">B. Apply</span><span>C. Assign</span></div>
+<p class="note">Most missed this month: table formatting rules</p>
+</div></div>
+<div class="body">
+<p class="num">Idea 4</p>
+<h3>Team training on standards and product</h3>
+<p>A short quiz in Slack on content standards, product features, and recent launches. Questions come from the team's own guidelines and help pages. Missed ones come back later.</p>
+<p>It also shows which rules people miss most. That points to guidance that needs work.</p>
+<p class="builds">Builds on: the daily quiz I run for my own learning</p>
+<p class="src">My own setup</p>
+<button type="button" class="howbtn" data-open="how4" aria-haspopup="dialog">How it works</button>
+<dialog class="howdlg" id="how4" aria-labelledby="how4-h"><div class="dlg-in"><button type="button" class="x" aria-label="Close">×</button>
+<p class="num">Idea 4</p><h3 id="how4-h">Team training on standards and product</h3><h4>Benefit</h4><ul><li>New designers learn the rules and the product faster.</li><li>The team sees which rules people miss most.</li><li>That points to guidance that needs rewriting.</li></ul>
+<h4>What I'd build</h4><ul><li>A question bank in Google Sheets, drawn from the team's guidelines, help pages, and launch notes.</li><li>A scheduled agent that posts the quiz in a Slack channel.</li><li>A tracker of missed questions.</li><li>A monthly "most missed" summary.</li></ul>
+<h4>How it runs</h4><ol><li>The agent writes questions from the guidelines.</li><li>A content lead approves them in the sheet.</li><li>The agent posts 3 to 5 questions in Slack twice a week.</li><li>Missed questions come back until someone gets them right twice.</li><li>Each month, the lead reviews the most-missed topics and fixes that guidance.</li></ol>
+</div></dialog>
+</div>
+</article>
+
+<article class="idea">
+<div class="art"><div class="mock">
+<p class="cap">Content request</p>
+<table><tbody>
+<tr><td><b>Feature</b></td><td>Pay part of an invoice</td></tr>
+<tr><td><b>Who sees it</b></td><td>Finance admins</td></tr>
+<tr><td><b>Screens</b></td><td>Invoice details, confirmation</td></tr>
+<tr><td><b>Launch</b></td><td><span class="no">Missing</span></td></tr>
+</tbody></table>
+<p class="note">"When does this launch? And can a payment be undone?"</p>
+</div></div>
+<div class="body">
+<p class="num">Idea 5</p>
+<h3>Help PMs send complete content requests</h3>
+<p>A skill that walks product managers through a content request. It asks follow-up questions when details are missing, before the request reaches a designer.</p>
+<p>Less back-and-forth, and designers start with what they need.</p>
+<p class="builds">Builds on: AI agent skills for UX teams</p>
+<p class="src">Adapted from Atlassian's Brief Builder</p>
+<button type="button" class="howbtn" data-open="how5" aria-haspopup="dialog">How it works</button>
+<dialog class="howdlg" id="how5" aria-labelledby="how5-h"><div class="dlg-in"><button type="button" class="x" aria-label="Close">×</button>
+<p class="num">Idea 5</p><h3 id="how5-h">Help PMs send complete content requests</h3><h4>Benefit</h4><ul><li>Designers stop chasing missing details, like audience, screens, launch date, and edge cases.</li><li>Work starts sooner, and fewer requests stall.</li></ul>
+<h4>What I'd build</h4><ul><li>A request template.</li><li>A brief builder skill in Kiro or a Claude Project. It asks PMs follow-up questions.</li><li>A request board in Jira, with owner, status, and size.</li></ul>
+<h4>How it runs</h4><ol><li>The PM describes the feature in plain words.</li><li>The skill fills in the template.</li><li>It asks for anything missing, like "When does this launch?"</li><li>The finished brief becomes a ticket on the Jira board.</li><li>A content lead assigns it to a designer.</li><li>Each quarter, the lead reviews which details PMs skip most and improves the template.</li></ol>
+</div></dialog>
+</div>
+</article>
+
+
+</div>
+</div>
+</section>
+
   <section class="about band" id="about" aria-labelledby="about-h">
     <div class="wrap">
       <div>
@@ -133,5 +273,9 @@
     <span>© 2026 Raf Miastkowski</span>
   </div>
 </footer>
+<script>
+document.querySelectorAll('.howbtn').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.open).showModal()));
+document.querySelectorAll('.howdlg').forEach(d=>{d.querySelector('.x').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});});
+</script>
 </body>
 </html>
