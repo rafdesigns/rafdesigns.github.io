@@ -102,6 +102,18 @@
         <div><dt>Detail views</dt><dd>Task details and workflow details</dd></div>
         <div><dt>Label only</dt><dd>Automations</dd></div>
       </dl>
+      <h3 style="margin-top:36px">From my working files</h3>
+      <p style="max-width:760px">The model started as a quick list with open questions, and grew into a full reference with properties and examples. Select an image to see it larger.</p>
+      <div class="shots files">
+        <figure>
+          <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/aba-terms-sketch.webp" width="654" height="462" loading="lazy" alt="An early terminology sheet listing Setting, Task, Policy, Workflow, Activity, Recommendation, Insight, and Details with short properties and notes, such as 'Need for non-actionable recommendations is an open question.' Below it, a diagram: settings lead to tasks, tasks lead to workflows, policies apply to tasks, and workflows produce activities."></button>
+          <figcaption>The first sketch: terms, open questions, and how they connect.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/aba-terms-model.webp" width="1207" height="382" loading="lazy" alt="The finished model: a sheet with a description, properties, and procurement examples for Activity, Task, Workflow, Policy, and Setting. For example, Policy: a governing rule that constrains how tasks and workflows behave, such as 'Orders above $1,000 require finance approval.'"></button>
+          <figcaption>The finished model, with properties and procurement examples for each term.</figcaption>
+        </figure>
+      </div>
       <div class="two" style="margin-top:36px;align-items:start">
         <div>
           <h3>Suggestions are their own kind of thing</h3>
@@ -158,6 +170,10 @@
           <p>To compare two business credit cards, a table looked tidy but hid the details people care about, like spending caps. Comparisons use one bulleted group per option instead, with what they share said once at the end.</p>
         </div>
       </div>
+      <figure class="shot-wide guide">
+        <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/aba-table-guide.webp" width="650" height="686" loading="lazy" alt="A page from the formatting guidelines titled 'Allocation summary with totals.' A Don't example asks the user to confirm allocating a payment in one long sentence. Two Do examples show a proposed application as a short list for 2 or fewer invoices, and as a table with a total and the unapplied remainder for 3 or more."></button>
+        <figcaption>From the formatting guidelines: each rule has a Don't and a Do, written so designers and AI tools can both follow them.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -282,5 +298,25 @@
     <span>© 2026 Raf Miastkowski</span>
   </div>
 </footer>
+<dialog id="lightbox" aria-label="Enlarged image">
+  <button type="button" class="close" id="lb-close">Close</button>
+  <img id="lb-img" src="" alt="">
+</dialog>
+<script>
+{
+  const d=document.getElementById('lightbox'),im=document.getElementById('lb-img');
+  const unzoom=()=>{d.classList.remove('zoomed');im.style.width='';};
+  document.querySelectorAll('button.zoom').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');im.src=s?s.src:b.dataset.src;im.alt=s?s.alt:b.dataset.alt;unzoom();d.classList.toggle('tall','tall' in b.dataset);d.showModal();d.scrollTop=0;}));
+  im.addEventListener('click',e=>{
+    if(d.classList.contains('zoomed')){unzoom();return;}
+    const r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+    d.classList.add('zoomed');im.style.width=(r.width*2)+'px';
+    requestAnimationFrame(()=>{const n=im.getBoundingClientRect();d.scrollLeft+=n.left+fx*n.width-d.clientWidth/2;d.scrollTop+=n.top+fy*n.height-d.clientHeight/2;});
+  });
+  document.getElementById('lb-close').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close();});
+  d.addEventListener('close',unzoom);
+}
+</script>
 </body>
 </html>
