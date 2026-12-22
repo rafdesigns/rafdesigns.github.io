@@ -405,3 +405,4 @@ footer .wrap{align-items:center}
 .email .copy:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .faddr{font-weight:600;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;user-select:all}
 .contact-h+.contact{margin-top:0}
+.contact-wrap{grid-column:1/-1}.contact-wrap .contact-h{margin-top:0}
