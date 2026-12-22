@@ -377,3 +377,10 @@ table.scores thead th[rowspan]{vertical-align:top;color:var(--ink);font-size:13p
 .howdlg .x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
 @media(max-width:480px){.dlg-in{padding:22px 20px 24px}}
 @media(max-width:480px){nav ul{gap:0}nav a{padding:0 9px;font-size:15px}header.top nav{margin-left:-9px}}
+/* certifications */
+.certs-h{font-size:17px;margin:28px 0 10px}
+.certs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.certs li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px;line-height:1.35}
+.certs li span{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+.certs-more{font-size:15px;color:var(--muted);margin-top:12px}
+.certs-more a{font-weight:600;color:var(--blue);white-space:nowrap}
