@@ -316,3 +316,6 @@ table.scores thead .grp{color:var(--ink);font-size:13px;border-bottom:2px solid 
 table.scores thead tr:first-child td{background:var(--soft)}
 table.scores thead th[rowspan]{vertical-align:top;color:var(--ink);font-size:13px;padding-top:10px}
 .chat .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chat .pills span{border:1px solid #c9ced8;border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:500;background:#fff}
+.chat .mt th:first-child,.chat .mt td:first-child,.chatmock .mt th:first-child,.chatmock .mt td:first-child{width:1%;white-space:nowrap;padding-right:28px}
+.chat .mt th:last-child,.chat .mt td:last-child,.chatmock .mt th:last-child,.chatmock .mt td:last-child{width:100%;padding-left:14px}
+@media(max-width:480px){.chat .mt th:first-child,.chat .mt td:first-child{padding-right:10px}.chat .mt th:last-child,.chat .mt td:last-child{padding-left:6px}.chat .mt .n{white-space:nowrap}.chat table.mt{font-size:11px}.chat .bdg{padding:1px 5px;font-size:11px}}
