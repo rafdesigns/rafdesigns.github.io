@@ -35,7 +35,7 @@
       <h1>Testing whether our custom AI writing assistants beat the tools we already had</h1>
       <p class="lede">My UX writing team was building custom AI personas and trying several AI tools, with no shared way to tell which worked best. I set up a test across six everyday UX writing tasks, scored each tool on a 1 to 5 scale, and found that the custom versions weren't clearly better. The team aligned on one tool, which cleared up the uncertainty and freed up time.</p>
       <div class="stats">
-        <div><b>8</b><span>tools and persona versions tested</span></div>
+        <div><b>4</b><span>AI tools, tested with and without custom personas</span></div>
         <div><b>6</b><span>everyday UX writing tasks</span></div>
         <div><b>3 to 3.5</b><span>average scores out of 5, with no clear winner among the custom versions</span></div>
       </div>
@@ -75,12 +75,13 @@
   <section class="band greyband" id="results" aria-labelledby="re-h">
     <div class="wrap">
       <h2 id="re-h">The test and the results</h2>
-      <p style="max-width:760px">I gave each tool the same prompt for six tasks UX writers do every week, and scored each answer from 1 to 5. Two personas came in three versions each, so I tested the versions too.</p>
+      <p style="max-width:760px">I tested four AI tools, giving each the same prompt for six tasks UX writers do every week, and scored each answer from 1 to 5. Two of the tools also ran with custom personas, so I tested those versions too.</p>
       <div class="scroller" tabindex="0" role="region" aria-label="Score table, scrolls sideways on small screens">
       <table class="scores">
         <caption class="sr">Scores from 1 to 5 for each task and tool. A dash means the tool wasn't tested on that task.</caption>
         <thead>
-          <tr><th scope="col">Task</th><th scope="col">Persona 1, v1</th><th scope="col">Persona 1, v2</th><th scope="col">Persona 1, v3</th><th scope="col" class="hl">Tool A</th><th scope="col">Tool B</th><th scope="col">Persona 2, v1</th><th scope="col">Persona 2, v2</th><th scope="col">Persona 2, v3</th></tr>
+          <tr><td></td><th scope="colgroup" colspan="3" class="grp">Tool C</th><th scope="col" rowspan="2" class="hl">Tool A</th><th scope="col" rowspan="2">Tool B</th><th scope="colgroup" colspan="3" class="grp">Tool D</th></tr>
+          <tr><th scope="col">Task</th><th scope="col">Persona 1</th><th scope="col">Persona 1 Lite</th><th scope="col">Persona 2</th><th scope="col">Basic</th><th scope="col">Persona 1</th><th scope="col">Persona 2</th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">Heuristic analysis</th><td>4</td><td>4</td><td>4</td><td class="hl">3</td><td>4</td><td>–</td><td>–</td><td>–</td></tr>
@@ -95,7 +96,7 @@
         </tfoot>
       </table>
       </div>
-      <p class="note" style="margin-top:10px">* Tested on 4 of the 6 tasks. Tool A is a general AI assistant most of the team already used.</p>
+      <p class="note" style="margin-top:10px">* Tested on 4 of the 6 tasks. Tool A is a general AI assistant most of the team already used. Persona 1 and Persona 2 are the same custom personas, run on two different tools.</p>
       <div class="two" style="margin-top:32px;align-items:start">
         <div>
           <h3>What the scores said</h3>

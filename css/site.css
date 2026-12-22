@@ -311,3 +311,6 @@ table.scores .hl{background:var(--tint)}
 table.scores thead .hl{background:#ffe2c2;color:var(--ink)}
 .rtable.rubric .rrow{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr))}
 @media(max-width:700px){.rtable.rubric .rrow{grid-template-columns:repeat(3,minmax(0,1fr))}.rtable.rubric .rrow>span:first-child{grid-column:1/-1}}
+table.scores thead tr:first-child>*{border-bottom:0;padding-bottom:2px}
+table.scores thead .grp{color:var(--ink);font-size:13px;border-bottom:2px solid var(--line)}
+table.scores thead tr:first-child td{background:var(--soft)}
