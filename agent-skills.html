@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agent skills case study</title>
+<meta name="claude:search" content="Portfolio case study about two AI agent skills built for Amazon Business UX teams: CxD Agent, a conversation design tool that checks, writes, and specs agent replies, and the Research and Insights Advisor, which flags existing research before a design starts. Shows how it works, a self-check rule table, a recreated sample agent reply, adoption, and outcome. Light grey header with key figures and orange accents.">
+<meta name="description" content="How I turned conversation design guidelines into AI agent skills that 200+ Amazon Business teammates use.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./">Raf Miastkowski</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="./#work" aria-current="page">Recent work</a></li>
+        <li><a href="./#earlier">More work</a></li>
+        <li><a href="./#ideas">Ideas</a></li>
+        <li><a href="./#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cs-hero band">
+    <div class="wrap">
+      <a class="crumb" href="./#work">All work</a>
+      <h1>Turning conversation design guidelines into a tool 200+ teammates use</h1>
+      <p class="lede">Our conversation design rules lived in docs, and every draft needed fixes before the agent team could use it. I built an AI agent skill that checks, writes, and specs agent replies the way Amazon Business Assistant actually responds. I also built a second skill that checks new designs against 500+ research studies, so teams start from what's already known.</p>
+      <div class="stats">
+        <div><b>200+</b><span>teammates use the CxD Agent skill</span></div>
+        <div><b>4 days to 2</b><span>for a first-draft spec and its review</span></div>
+        <div><b>50+</b><span>teammates use the Research &amp; Insights Advisor</span></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#problem">Problem</a>
+    <a href="#what">What it does</a>
+    <a href="#how">How it works</a>
+    <a href="#rules">The rules</a>
+    <a href="#cards">Action cards</a>
+    <a href="#adoption">Adoption</a>
+    <a href="#advisor">Research advisor</a>
+    <a href="#pages">Landing pages</a>
+    <a href="#outcome">Outcome</a>
+  </nav>
+
+  <section class="band" id="overview" aria-labelledby="ov-h">
+    <div class="wrap">
+      <h2 id="ov-h" class="sr">Overview</h2>
+      <dl class="overview">
+        <div><dt>Product</dt><dd>Amazon Business Assistant, the AI shopping agent for business buyers</dd></div>
+        <div><dt>My role</dt><dd>Conversation Designer. I designed, wrote, and maintain both skills.</dd></div>
+        <div><dt>Built with</dt><dd><a href="https://kiro.dev/">Kiro</a>, an AI coding assistant, and our team's guidelines</dd></div>
+        <div><dt>Users</dt><dd>UX designers, UX writers, and conversation designers</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="problem" aria-labelledby="pr-h" style="padding-top:0">
+    <div class="wrap two">
+      <div>
+        <h2 id="pr-h">Good guidelines, but every draft still needed fixing</h2>
+        <p>Amazon Business Assistant runs on its own model, managed by another team. Every conversation we designed had to match how that agent really responds, down to how it formats tables, buttons, and links.</p>
+        <p>Those rules lived in guideline docs. A first-draft spec plus its review took about four days, and drafts still needed tweaking before the agent team could use them.</p>
+      </div>
+      <div>
+        <h3>What I wanted the tool to do</h3>
+        <dl class="gloss">
+          <div><dt>Work from anything</dt><dd>A draft, a screenshot, a prototype, a few sample questions, or a full requirements doc.</dd></div>
+          <div><dt>Follow the real rules</dt><dd>Write replies the way the agent actually responds, so they need less tweaking before handoff.</dd></div>
+          <div><dt>Need no training</dt><dd>Anyone on the team can use it without learning prompts.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="what" aria-labelledby="wh-h" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="wh-h">One tool for checking, writing, and full specs</h2>
+      <p>The tool's landing page, which I made, sums it up in three verbs. The prompts are plain requests, so there's nothing to memorize. Select the image to see it larger.</p>
+      <figure class="shot-wide">
+        <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/cxd-what-prompt.webp" width="1400" height="825" loading="lazy" alt="Two sections of the CxD Agent landing page. What it does: Check reviews conversation copy against the CxD rules, Write writes new agent replies, and Full spec turns a BRD or requirements doc into a full spec. How to prompt Kiro: nothing to memorize, hand Kiro what you have, with four plain requests like Check this and Write the replies for this flow."></button>
+        <figcaption>From the CxD Agent landing page. Internal tool names are blurred.</figcaption>
+      </figure>
+      <div class="two" style="margin-top:36px">
+        <div>
+          <h3>Check mode respects the writer</h3>
+          <p>When someone hands it a draft, a screenshot, or a prototype, it reports what breaks the rules instead of quietly rewriting their work. Findings come in three groups:</p>
+          <ul class="plain">
+            <li><b>Violations:</b> breaks a stated rule, with the rule cited</li>
+            <li><b>Worth considering:</b> fine as written, but another option fits better</li>
+            <li><b>Needs a decision:</b> depends on context the copy doesn't carry</li>
+          </ul>
+          <p>It only rewrites when asked. And thin findings are a real result: copy that already follows the rules gets a short report, not padding.</p>
+        </div>
+        <div>
+          <h3>Write mode matches the ask</h3>
+          <p>Most requests are quick: a sentence or a few sample questions. So the default is just the agent's replies, with a short note only when a design decision matters, like a confirmation step.</p>
+          <p>A full requirements doc gets a full spec instead: response format, tone, confirmation level, escalation, a sample reply, error handling, and what the agent should remember, for every requirement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band greyband" id="how" aria-labelledby="ho-h">
+    <div class="wrap">
+      <h2 id="ho-h">How it works</h2>
+      <ol class="steps">
+        <li><b>Take any input.</b> A requirements doc, a list, a draft, a screenshot, or a few sentences about the flow.</li>
+        <li><b>Fill the gaps honestly.</b> It labels any requirement it had to guess, so readers know it wasn't in the source.</li>
+        <li><b>Ask only what changes the design.</b> Can the action be undone? Is it financial or sensitive? What can go wrong? If it shouldn't stop, it states its assumption and keeps going.</li>
+        <li><b>Write.</b> It follows our rules for response formats, tone, confirmations, and when to hand off to a person.</li>
+        <li><b>Check its own work.</b> A 22-point self-check finds rule breaks and fixes them before anyone sees the draft.</li>
+      </ol>
+      <h3 style="margin-top:44px">How the skill is built</h3>
+      <p>One main file holds the two modes, the inputs, and the self-check. Five reference files load only when the work calls for them, so a quick request reads just what it needs.</p>
+      <div class="skillmap" role="img" aria-label="Diagram: the main skill file connects to five reference files. Designer rules, read for every reply. Payments, read for payments and lending work. Action cards, read when a reply needs one. Page names, read when a reply links to a page. Saving specs, read only when a spec is saved to the team's workspace.">
+        <div class="core"><b>Main skill file</b><span>Check and Write modes, inputs, 22-point self-check</span></div>
+        <div class="refs">
+          <div><b>Designer rules</b><span>Formats, tone, confirmations, escalation, writing rules</span><em>Every reply</em></div>
+          <div><b>Payments</b><span>Terms, table formats, worked examples</span><em>Payments work</em></div>
+          <div><b>Action cards</b><span>Titles, buttons, help text, status updates</span><em>When a reply needs one</em></div>
+          <div><b>Page names</b><span>Exact names of about 30 pages, and which to link</span><em>When a reply links a page</em></div>
+          <div><b>Saving specs</b><span>Steps for the team's design workspace</span><em>Only when saving</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="rules" aria-labelledby="ru-h">
+    <div class="wrap">
+      <h2 id="ru-h">The rules inside it</h2>
+      <p>The self-check is where the content design lives. Each rule has a right and a wrong example, so the agent can fix its own drafts. It grew from 15 rules to 22 as teammates used it.</p>
+      <div class="two" style="align-items:start;margin-top:8px">
+        <div class="callout firsts">
+          <h3>Check these first</h3>
+          <p>Testing showed which rules the agent missed most, so those now run before the rest:</p>
+          <ol>
+            <li>The lead-in fits every suggested reply under it</li>
+            <li>Comparisons use grouped bullets that show what's different, not a table</li>
+            <li>A limit stays on the bullet it applies to</li>
+            <li>Goal first, then the action: "To see all your payments, go to <u>Your invoices</u>."</li>
+            <li>"$X of $Y" balances appear only in tables and detail views</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Page names: never guess</h3>
+          <p>A separate file lists the exact names of Amazon Business pages and which one to link for each task. If a page isn't on the list, the agent doesn't guess. It writes the link and flags the name for the designer to check.</p>
+          <h3 style="margin-top:24px">Domain rules on top</h3>
+          <p>A payments file adds terminology, table formats, and worked examples, like how to show a payment applied across several invoices. Other teams can add their own file for their domain.</p>
+        </div>
+      </div>
+      <p style="margin-top:36px">Here are 7 of the 22 rules. Suggested replies (prompt pills, internally) are the tappable prompts at the end of an agent's message.</p>
+      <div class="rtable" role="table" aria-label="Self-check rules">
+        <div class="rrow head" role="row"><span role="columnheader">Rule</span><span role="columnheader">Right</span><span role="columnheader">Wrong</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Suggested replies need a lead-in.</b> One conversational sentence that fits every reply under it, so it reads clearly with a screen reader.</span><span role="cell" class="ok">Want to apply a payment, or filter by status?</span><span role="cell" class="no">Do you want to:</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>No amounts or account names in suggested replies.</b> Details go in the message.</span><span role="cell" class="ok">[Use default account]</span><span role="cell" class="no">[Use Savings ****7893]</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Goal first, then the link.</b> Suggested replies can't open pages yet, so navigation is always a link.</span><span role="cell" class="ok">To see all your payments, go to <u>Your invoices</u>.</span><span role="cell" class="no">You can view them using the link</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Say why you're asking.</b></span><span role="cell" class="ok">I'll need your order number to look that up.</span><span role="cell" class="no">What's your order number?</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>No filler, and no apologizing for normal things.</b></span><span role="cell" class="ok">Here are your 4 most recent payments:</span><span role="cell" class="no">Great news! I'd be happy to help with that.</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>No directional language.</b> Screen readers and small screens don't share a layout.</span><span role="cell" class="ok">the payment list</span><span role="cell" class="no">the list above</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Device-neutral verbs.</b></span><span role="cell" class="ok">Select Confirm</span><span role="cell" class="no">Click Confirm</span></div>
+      </div>
+      <p style="margin-top:18px">Two more rules don't fit a right-and-wrong pair but matter most for trust: every failure message says what happened, where things stand now, and what to do next. And the agent never makes up an answer. If it isn't sure, it says so and offers a next step.</p>
+      <p class="note" style="margin-top:12px">In the second version, I added more rules based on how Amazon Business Assistant behaves in production. Teammates' drafts needed less tweaking before they went to the agent team.</p>
+    </div>
+  </section>
+
+  <section class="band greyband" id="cards" aria-labelledby="ac-h">
+    <div class="wrap two" style="align-items:start">
+      <div>
+        <h2 id="ac-h">Designing action cards</h2>
+        <p>Some actions, like applying a payment, need a deliberate decision. For those, the agent shows an action card: one action, with the details needed to decide. The second version added rules for writing them.</p>
+        <table class="say">
+          <thead><tr><th scope="col">Write</th><th scope="col">Avoid</th></tr></thead>
+          <tbody>
+            <tr><td>Apply payment<br><span class="sub">Titles start with a verb and describe what's about to happen</span></td><td>Payment applied</td></tr>
+            <tr><td>Apply 1 invoice<br><span class="sub">Buttons name the action</span></td><td>Confirm</td></tr>
+            <tr><td>To reverse a payment after it's applied, contact support.<br><span class="sub">Say what's true about undoing it</span></td><td>This action cannot be undone.</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:20px">Two less obvious rules:</p>
+        <ul class="plain">
+          <li><b>The suggested reply that opens a card and the card's button need different words.</b> Both show up in the chat as the user's reply, so the same words would repeat.</li>
+          <li><b>Dismissing isn't a failure.</b> The reply is plain text with no error icon. It says nothing changed and how to pick it back up.</li>
+        </ul>
+      </div>
+      <figure class="mockfig">
+        <div class="chatmock">
+          <p class="agent">I found 1 invoice to apply this payment to. Review the details before applying.</p>
+          <div class="ui acard">
+            <h4>Apply payment</h4>
+            <p><b>Payment:</b> ACH384729156 (ACH)<br><b>Date:</b> Mar 15, 2026<br><b>Unapplied balance:</b> $3,200.00</p>
+            <p><b>Proposed application:</b><br><b>INV-20241224-7890:</b> $3,200.00</p>
+            <p><b>Total:</b> $3,200.00</p>
+            <p class="warn">To reverse a payment after it's applied, contact support.</p>
+            <div class="btns"><span class="ghost">Dismiss</span><span class="sec">Adjust</span><span class="pri">Apply 1 invoice</span></div>
+          </div>
+          <p class="user">Apply 1 invoice</p>
+          <div class="agent">
+            <p class="status"><span aria-hidden="true">✓</span> <b>Payment applied</b></p>
+            <p><b>Payment:</b> ACH384729156 (ACH)<br><b>Applied to:</b> 1 invoice totaling $3,200.00</p>
+            <p>To view or edit this payment, go to <a href="#cards">Your invoices</a>.</p>
+            <p>Want to view the details, or apply another payment?</p>
+            <div class="pills"><span>View details</span><span>Apply another</span></div>
+          </div>
+        </div>
+        <figcaption>An action card and its status update, recreated from the skill's example. Made-up data.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="adoption" aria-labelledby="ad-h" style="padding-top:0">
+    <div class="wrap">
+      <div style="max-width:760px">
+        <h2 id="ad-h">Making it easy to pick up</h2>
+        <p>A tool only helps if people use it. I was the first conversation designer to publish a tool in our internal skill library, and I treated the rollout as a content problem too.</p>
+        <ul class="plain">
+          <li>A landing page for each skill, with one copy-and-paste setup block and a fix for each common problem (shown below)</li>
+          <li>A self-serve guide for UX designers and writers, with sample prompts</li>
+          <li>Demos at team meetings, showing the path from requirements to a working prototype</li>
+        </ul>
+        <p>It started with the Payments UX designers, then spread to the conversation design team and beyond. More than 200 teammates have used it.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="band greyband" id="advisor" aria-labelledby="ri-h">
+    <div class="wrap">
+      <h2 id="ri-h">Chapter 2: finding what we already know</h2>
+      <div class="two">
+        <div>
+          <p>The second skill, the Research &amp; Insights Advisor, tells you what Amazon Business already knows about whatever you're working on. Hand it a spec, a mock, a dataset, or just the decision you're weighing. I built it before our research team had a tool for searching past studies.</p>
+          <p>It checks completed UX studies, including 500+ in our research repository, along with published AI design guidance and the review gates a design has to clear. It returns a short checklist ordered by what you're least likely to know already. It never pads the list: two flags means two things worth your attention.</p>
+          <p>More than 50 teammates use it.</p>
+        </div>
+        <figure class="mockfig">
+          <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/ri-report.webp" width="1400" height="858" loading="lazy" alt="What a report returns, from the Research and Insights Advisor landing page: a checklist of up to five flags ordered by what you're least likely to know, next to a sample report for a payment confirmation spec with five flags such as Read, Note, Raise, and Decide, and the detail for the first flag."></button>
+          <figcaption>A sample report. Names and sources are blurred.</figcaption>
+        </figure>
+      </div>
+      <figure class="shot-wide" style="margin-top:32px">
+        <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/ri-flags.webp" width="1400" height="612" loading="lazy" alt="Five kinds of flag. Each opens with a verb: Read, a completed study covers this. Raise, needs approval to ship. Decide, two sources disagree. Note, no completed research. Confirm, a published rule applies."></button>
+        <figcaption>From the Research &amp; Insights Advisor landing page</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="pages" aria-labelledby="lp-h">
+    <div class="wrap">
+      <h2 id="lp-h">The landing pages I made</h2>
+      <p>Each skill has its own landing page. I vibe coded both, then edited the copy and cleaned up the designs, with setup in one copy-and-paste block. Scroll inside each page, or open it full size and select it to zoom in. Commands are shortened to placeholders, and internal names are blurred.</p>
+      <div class="pages">
+        <figure>
+          <div class="frame" tabindex="0" role="region" aria-label="CxD Agent landing page, scrollable"><img src="images/cxd-landing-full.webp" width="1880" height="4049" loading="lazy" alt="The full CxD Agent 2.0 landing page: a hero with a sample apply payment reply, What it does, How to prompt Kiro, and links to more skills."></div>
+          <figcaption><b>CxD Agent</b> · <button type="button" class="zoom linkish" data-tall data-src="images/cxd-landing-full.webp" data-alt="Full CxD Agent landing page">Open full page</button></figcaption>
+          <ul class="plain">
+            <li>"Nothing to memorize. Hand Kiro what you have." replaces a prompt guide.</li>
+            <li>The hero shows a real reply instead of describing one.</li>
+            <li>Three verbs (Check, Write, Full spec) cover everything it does.</li>
+          </ul>
+        </figure>
+        <figure>
+          <div class="frame" tabindex="0" role="region" aria-label="Research and Insights Advisor landing page, scrollable"><img src="images/ri-landing-full.webp" width="1820" height="8000" loading="lazy" alt="The full Research and Insights Advisor landing page: a hero with a sample chat, What a report returns, How to prompt Kiro, Five kinds of flag, and links to more skills."></div>
+          <figcaption><b>Research &amp; Insights Advisor</b> · <button type="button" class="zoom linkish" data-tall data-src="images/ri-landing-full.webp" data-alt="Full Research &amp; Insights Advisor landing page">Open full page</button></figcaption>
+          <ul class="plain">
+            <li>Every flag starts with a verb, so people can triage at a glance.</li>
+            <li>"It never pads to five" sets expectations about short reports.</li>
+            <li>Troubleshooting is written as symptom, then fix.</li>
+          </ul>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="outcome" aria-labelledby="ou-h">
+    <div class="wrap">
+      <div class="callout">
+        <h2 id="ou-h">Outcome</h2>
+        <p>The CxD Agent cut a first-draft spec and its review from four days to two, and more than 200 teammates have used it. The Research &amp; Insights Advisor has more than 50 users.</p>
+        <p>The bigger change is where the guidelines live. They used to be docs people had to find and read. Now they're built into the tool people already use to draft, so good conversation design is the easy default.</p>
+      </div>
+      <div class="decision next">
+        <a class="btn" href="./#work">Back to all work</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Raf Miastkowski</span>
+    <ul class="flinks">
+      <li><span class="faddr">rmiastk@gmail.com</span></li>
+      <li><a href="https://www.linkedin.com/in/rafmiastkowski/">LinkedIn<svg class="ext" aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="https://docs.google.com/document/d/1ctg2fZcQGXHUQgPYSAH8FVsn5_g6wahAJMVeXOQuHA0/view?usp=sharing">Résumé<svg class="ext" aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    </ul>
+  </div>
+</footer>
+<dialog id="lightbox" aria-label="Enlarged image">
+  <button type="button" class="close" id="lb-close">Close</button>
+  <img id="lb-img" src="" alt="">
+</dialog>
+<script>
+{
+  const d=document.getElementById('lightbox'),im=document.getElementById('lb-img');
+  const unzoom=()=>{d.classList.remove('zoomed');im.style.width='';};
+  document.querySelectorAll('button.zoom').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');im.src=s?s.src:b.dataset.src;im.alt=s?s.alt:b.dataset.alt;unzoom();d.classList.toggle('tall','tall' in b.dataset);d.showModal();d.scrollTop=0;}));
+  im.addEventListener('click',e=>{
+    if(d.classList.contains('zoomed')){unzoom();return;}
+    const r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+    d.classList.add('zoomed');im.style.width=(r.width*2)+'px';
+    requestAnimationFrame(()=>{const n=im.getBoundingClientRect();d.scrollLeft+=n.left+fx*n.width-d.clientWidth/2;d.scrollTop+=n.top+fy*n.height-d.clientHeight/2;});
+  });
+  document.getElementById('lb-close').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close();});
+  d.addEventListener('close',unzoom);
+}
+</script>
+</body>
+</html>

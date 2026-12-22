@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant content standards case study</title>
+<meta name="claude:search" content="Portfolio case study about content standards for Amazon Business Assistant, an AI agent: a terminology model (task, workflow, policy, setting, activity) checked against customer-facing pages, and formatting rules for how the agent shows payments, invoices, and balances. Includes before and after chat replies recreated with made-up data.">
+<meta name="description" content="How I set the shared terms and payment formatting standards for Amazon Business Assistant.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./">Raf Miastkowski</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="./#work" aria-current="page">Recent work</a></li>
+        <li><a href="./#earlier">More work</a></li>
+        <li><a href="./#ideas">Ideas</a></li>
+        <li><a href="./#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cs-hero band">
+    <div class="wrap">
+      <a class="crumb" href="./#work">All work</a>
+      <h1>Setting the words and formats an AI assistant uses for business payments</h1>
+      <p class="lede">Amazon Business Assistant was new, and designers across the org were drafting its replies with a general AI model. Each team named things differently and formatted money differently. I set the shared terms before the designs were built, then wrote the standards for how the agent shows payments, invoices, and balances.</p>
+      <div class="stats">
+        <div><b>13</b><span>terms, 5 core and 8 built on them, defined before design started</span></div>
+        <div><b>11M+</b><span>organizations served by Amazon Business, where the assistant is built in</span></div>
+        <div><b>About 30</b><span>Conversation Designers and UX Designers use these standards</span></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#problem">Problem</a>
+    <a href="#words">Words first</a>
+    <a href="#money">Showing money</a>
+    <a href="#examples">Before and after</a>
+    <a href="#tradeoffs">Tradeoffs</a>
+    <a href="#outcome">Outcome</a>
+  </nav>
+
+  <section class="band" id="overview" aria-labelledby="ov-h">
+    <div class="wrap">
+      <h2 id="ov-h" class="sr">Overview</h2>
+      <dl class="overview">
+        <div><dt>Product</dt><dd>Amazon Business Assistant, the AI agent built into Amazon Business, which serves more than 11 million organizations</dd></div>
+        <div><dt>My role</dt><dd>Conversation Designer. I wrote the terminology model and the payments formatting standards.</dd></div>
+        <div><dt>Partners</dt><dd>The UX team, the payments team, and the assistant team</dd></div>
+        <div><dt>Used by</dt><dd>About 30 Conversation Designers and UX Designers across Amazon Business</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="problem" aria-labelledby="pr-h" style="padding-top:0">
+    <div class="wrap two">
+      <div>
+        <h2 id="pr-h">A new agent with no shared words or formats</h2>
+        <p>The assistant would start as a chat window and later grow a large workspace that updates as the conversation goes. Designers were already planning features for it, and each team had its own words for the same things. Is a saved approval process a workflow, an automation, or a policy?</p>
+        <p>Replies had the same problem. Designers drafted them with a general AI model that had no conversation design guidance, so tables, balances, and links looked different on every team's flow.</p>
+      </div>
+      <div>
+        <h3>What the standards needed to do</h3>
+        <dl class="gloss">
+          <div><dt>Name things before they're designed</dt><dd>So new features land in the right place, with words customers already know.</dd></div>
+          <div><dt>Match the product</dt><dd>Use the exact words customers see on Amazon Business pages.</dd></div>
+          <div><dt>Work for people and AI</dt><dd>Clear enough for a designer to follow, and specific enough for an AI tool to apply.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band greyband" id="words" aria-labelledby="wo-h">
+    <div class="wrap">
+      <h2 id="wo-h">Words first: a model for what the agent works with</h2>
+      <p style="max-width:760px">Before anyone designed a screen, I defined the core things the agent creates, runs, or shows. Each term has a definition, properties that set it apart, and procurement examples, so a designer can tell which one a new feature is.</p>
+      <div class="rtable terms" role="table" aria-label="Core terms">
+        <div class="rrow head" role="row"><span role="columnheader">Term</span><span role="columnheader">What it is</span><span role="columnheader">Example</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Task</b></span><span role="cell">One unit of work with a clear start and end. It can succeed, fail, or be retried.</span><span role="cell">Download an invoice PDF</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Workflow</b></span><span role="cell">A saved process that runs several tasks in order toward a bigger goal.</span><span role="cell">Requisition, then manager approval, then finance approval, then the order</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Policy</b></span><span role="cell">A rule that limits how tasks and workflows behave. It never does work itself.</span><span role="cell">Orders over $1,000 need finance approval.</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Setting</b></span><span role="cell">A choice a user or admin makes that stays until they change it.</span><span role="cell">Preferred payment method</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Activity</b></span><span role="cell">A read-only record of what tasks and workflows are doing or have done.</span><span role="cell">Invoice payment processed.</span></div>
+      </div>
+      <h3 style="margin-top:32px">8 more terms, built from the core 5</h3>
+      <p style="max-width:760px">The secondary terms combine the core ones, so a designer who knows the 5 can work out the rest.</p>
+      <dl class="gloss secondary">
+        <div><dt>Suggestions</dt><dd>Recommendation, plus task, workflow, and policy recommendations</dd></div>
+        <div><dt>Observations</dt><dd>Insight</dd></div>
+        <div><dt>Detail views</dt><dd>Task details and workflow details</dd></div>
+        <div><dt>Label only</dt><dd>Automations</dd></div>
+      </dl>
+      <h3 style="margin-top:36px">From my working files</h3>
+      <p style="max-width:760px">The model started as a quick list with open questions, and grew into a full reference with properties and examples. Select an image to see it larger.</p>
+      <div class="shots files">
+        <figure>
+          <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/aba-terms-sketch.webp" width="654" height="462" loading="lazy" alt="An early terminology sheet listing Setting, Task, Policy, Workflow, Activity, Recommendation, Insight, and Details with short properties and notes, such as 'Need for non-actionable recommendations is an open question.' Below it, a diagram: settings lead to tasks, tasks lead to workflows, policies apply to tasks, and workflows produce activities."></button>
+          <figcaption>The first sketch: terms, open questions, and how they connect.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/aba-terms-model.webp" width="1207" height="382" loading="lazy" alt="The finished model: a sheet with a description, properties, and procurement examples for Activity, Task, Workflow, Policy, and Setting. For example, Policy: a governing rule that constrains how tasks and workflows behave, such as 'Orders above $1,000 require finance approval.'"></button>
+          <figcaption>The finished model, with properties and procurement examples for each term.</figcaption>
+        </figure>
+      </div>
+      <div class="two" style="margin-top:36px;align-items:start">
+        <div>
+          <h3>Suggestions are their own kind of thing</h3>
+          <p>The agent also suggests work. A <b>recommendation</b> proposes a task, workflow, or policy, and becomes the real thing when the user accepts it. An <b>insight</b> only points out a pattern, like "Approval time for purchases over $1,000 has doubled," and doesn't turn into anything. Keeping them apart tells designers when a suggestion needs an action button.</p>
+        </div>
+        <div>
+          <h3>Checked against what customers already see</h3>
+          <p>I searched Amazon Business help pages and public pages for each term. "Policies" and "Settings" were already common, so they stayed. "Workflows" mostly appeared as "approval workflows," which fit. "Automations" showed up mostly in marketing, so I kept it as a friendly label only, never as a name for something the agent creates.</p>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:36px">
+        <h3 style="margin-top:0">Apply, not allocate</h3>
+        <p>For payments, a research study showed customers use "apply" more often than "allocate." So the agent always says apply, applied, and application. "Allocation" appears only where a status on the page still uses it, like "Review allocation," so the agent's words match what users see.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="money" aria-labelledby="mo-h">
+    <div class="wrap">
+      <h2 id="mo-h">How the agent shows money</h2>
+      <p style="max-width:760px">The payments and assistant teams both needed rules for how lists of payments, invoices, and credit memos appear in chat. I wrote one table pattern for all of them, and later built it into the <a href="agent-skills.html">conversation design skill</a> so drafts follow it automatically.</p>
+      <div class="two" style="align-items:start;margin-top:8px">
+        <div>
+          <h3>One pattern, set columns</h3>
+          <table class="say cols neutral">
+            <thead><tr><th scope="col">Item</th><th scope="col">Columns</th></tr></thead>
+            <tbody>
+              <tr><td>Payments</td><td>Payment, Balance, Status</td></tr>
+              <tr><td>Invoices</td><td>Invoice, Order #, Balance, Status</td></tr>
+              <tr><td>Credit memos</td><td>Credit memo, Order #, Balance, Status</td></tr>
+              <tr><td>Mixed types</td><td>Transaction, Balance, Status</td></tr>
+            </tbody>
+          </table>
+          <ul class="plain" style="margin-top:20px">
+            <li><b>Name the item, not "ID."</b> The column says "Invoice," and the date sits under each number instead of in its own column.</li>
+            <li><b>Balances read "$X of $Y":</b> what's left, of the original amount. No minus signs.</li>
+            <li><b>Statuses use the page's exact words,</b> so they turn into the same badges users see elsewhere.</li>
+            <li><b>Show 5 rows at most.</b> Say the total, show the most recent, and link to the full list.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>One amount, the page's word</h3>
+          <p>"$X of $Y" only works in tables. In a sentence, the agent gives one amount and uses the word the page uses for it.</p>
+          <table class="say neutral">
+            <thead><tr><th scope="col">Where</th><th scope="col">Write</th></tr></thead>
+            <tbody>
+              <tr><td>An invoice</td><td>It has a balance of $18,200.00.</td></tr>
+              <tr><td>A payment or credit memo</td><td>It has an unapplied balance of $3,200.00.</td></tr>
+              <tr><td>The whole account</td><td>You have $836.11 in unapplied funds.</td></tr>
+            </tbody>
+          </table>
+          <p class="note" style="margin-top:14px">Not "amount due" for a single invoice. The page says "Balance."</p>
+          <h3 style="margin-top:28px">Not everything is a table</h3>
+          <p>To compare two business credit cards, a table looked tidy but hid the details people care about, like spending caps. Comparisons use one bulleted group per option instead, with what they share said once at the end.</p>
+        </div>
+      </div>
+      <figure class="shot-wide guide">
+        <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/aba-table-guide.webp" width="650" height="686" loading="lazy" alt="A page from the formatting guidelines titled 'Allocation summary with totals.' A Don't example asks the user to confirm allocating a payment in one long sentence. Two Do examples show a proposed application as a short list for 2 or fewer invoices, and as a table with a total and the unapplied remainder for 3 or more."></button>
+        <figcaption>From the formatting guidelines: each rule has a Don't and a Do, written so designers and AI tools can both follow them.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band greyband" id="examples" aria-labelledby="ex-h">
+    <div class="wrap">
+      <h2 id="ex-h">Before and after</h2>
+      <p style="max-width:760px">Each "before" is the kind of draft designers got from a general AI model with no conversation design guidance. Each "after" follows the standards. Recreated with made-up data.</p>
+
+      <div class="pair">
+        <figure>
+          <figcaption class="lbl b4">Before</figcaption>
+          <div class="chatmock"><p class="user">Show my payments</p><div class="agent">
+            <p>Here are your Business Credit Account (BCA) transactions.</p>
+            <p>There are a total of 325 transactions. Here are some recent transactions for your Business Credit Account.</p>
+            <p>You can view your invoices, credit memos, and payments using the link: <a href="#examples" tabindex="-1">Manage Your Invoice</a></p>
+          </div></div>
+        </figure>
+        <figure>
+          <figcaption class="lbl af">After</figcaption>
+          <div class="chatmock"><p class="user">Show my payments</p><div class="agent">
+            <p>You have 325 payments. Here are the 5 most recent:</p>
+            <table class="mt"><caption class="sr">Your 5 most recent payments</caption>
+              <thead><tr><th scope="col">Payment</th><th scope="col" class="n">Balance</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+              <tr><td>PMT-48213<small>Nov 2, 2026</small></td><td class="n">$0.00 of $120.00</td><td><span class="bdg f">Failed</span></td></tr>
+              <tr><td>PMT-48177<small>Oct 28, 2026</small></td><td class="n">$0.00 of $1,480.00</td><td><span class="bdg a">Applied</span></td></tr>
+              <tr><td>PMT-48102<small>Oct 21, 2026</small></td><td class="n">$0.00 of $312.50</td><td><span class="bdg a">Applied</span></td></tr>
+              <tr><td>PMT-47990<small>Oct 9, 2026</small></td><td class="n">$640.00 of $900.00</td><td><span class="bdg u">Unapplied</span></td></tr>
+              <tr><td>PMT-47911<small>Sep 30, 2026</small></td><td class="n">$0.00 of $75.00</td><td><span class="bdg a">Applied</span></td></tr>
+              </tbody>
+            </table>
+            <p>To see all your payments, go to <a href="#examples" tabindex="-1">Your invoices</a>.</p>
+            <p>Want to apply a payment, or filter by status?</p>
+            <div class="pills"><span>Apply payment</span><span>Filter by status</span></div>
+          </div></div>
+        </figure>
+        <ul class="plain why">
+          <li>The lead-in matches what the user asked for, payments, and says how many are shown.</li>
+          <li>The link names the page and says why to go there.</li>
+          <li>The suggested replies offer the likely next steps.</li>
+        </ul>
+      </div>
+
+      <div class="pair">
+        <figure>
+          <figcaption class="lbl b4">Before</figcaption>
+          <div class="chatmock"><div class="agent">
+            <p>If you'd like to allocate the payment to the two invoices from your remittance.pdf that still have an open balance, please confirm.</p>
+            <ul><li>$215 invoice (INV-30418)</li><li>$50 invoice (INV-30452)</li></ul>
+          </div></div>
+        </figure>
+        <figure>
+          <figcaption class="lbl af">After</figcaption>
+          <div class="chatmock"><div class="agent">
+            <p>Proposed application (excluding paid):</p>
+            <ul class="kv"><li><b>INV-30418:</b> $215.00</li><li><b>INV-30452:</b> $50.00</li></ul>
+            <p><b>Total:</b> $265.00<br><b>Remainder (unapplied):</b> $25.00</p>
+          </div></div>
+        </figure>
+        <ul class="plain why">
+          <li>"Apply," the customer's word, replaces "allocate."</li>
+          <li>The invoice number leads each line, and amounts use full dollars and cents.</li>
+          <li>A total and the leftover amount show the whole picture before anyone confirms.</li>
+        </ul>
+      </div>
+
+      <div class="pair">
+        <figure>
+          <figcaption class="lbl b4">Before</figcaption>
+          <div class="chatmock"><div class="agent">
+            <p>Autopay is now on. Using ACH debit ****2352.</p>
+          </div></div>
+        </figure>
+        <figure>
+          <figcaption class="lbl af">After</figcaption>
+          <div class="chatmock"><div class="agent">
+            <p class="status"><span aria-hidden="true">✓</span> <b>Autopay turned on</b></p>
+            <p><b>Method:</b> ACH debit ****2352<br><b>Trigger:</b> Invoice due date<br><b>Status:</b> Active</p>
+          </div></div>
+        </figure>
+        <ul class="plain why">
+          <li>A clear status line confirms the change.</li>
+          <li>Labeled details answer the next questions: paid how, and when.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="tradeoffs" aria-labelledby="tr-h">
+    <div class="wrap two" style="align-items:start">
+      <div>
+        <h2 id="tr-h">Tradeoffs and open questions</h2>
+        <ul class="plain">
+          <li><b>Consistency over purity.</b> "Allocation" still appears on some pages. Rather than say "apply" next to a status that says "allocation," the agent mirrors the page there and uses "apply" everywhere else.</li>
+          <li><b>Open questions, stated openly.</b> Whether insights need their own place, and whether task and workflow details should fold into activity, were left as notes for the team to decide as designs took shape.</li>
+          <li><b>Some guidance didn't ship.</b> I wrote rules for status indicators and progress bars, but the experience didn't use them.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Where the standards live now</h3>
+        <p>The formatting standards started as a guidelines doc. I later built them into the conversation design skill my team uses to draft replies, where they stay more current than the doc. That's how the "after" replies above became the default.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="outcome" aria-labelledby="ou-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="callout">
+        <h2 id="ou-h">Outcome</h2>
+        <p>About 30 Conversation Designers and UX Designers across Amazon Business used the terms and formats to design the assistant's payments experience. Teams worked from one set of terms, and the agent's replies show money the same way the rest of the site does.</p>
+      </div>
+      <div class="decision next">
+        <a class="btn" href="./#work">Back to all work</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Raf Miastkowski</span>
+    <ul class="flinks">
+      <li><span class="faddr">rmiastk@gmail.com</span></li>
+      <li><a href="https://www.linkedin.com/in/rafmiastkowski/">LinkedIn<svg class="ext" aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="https://docs.google.com/document/d/1ctg2fZcQGXHUQgPYSAH8FVsn5_g6wahAJMVeXOQuHA0/view?usp=sharing">Résumé<svg class="ext" aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    </ul>
+  </div>
+</footer>
+<dialog id="lightbox" aria-label="Enlarged image">
+  <button type="button" class="close" id="lb-close">Close</button>
+  <img id="lb-img" src="" alt="">
+</dialog>
+<script>
+{
+  const d=document.getElementById('lightbox'),im=document.getElementById('lb-img');
+  const unzoom=()=>{d.classList.remove('zoomed');im.style.width='';};
+  document.querySelectorAll('button.zoom').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');im.src=s?s.src:b.dataset.src;im.alt=s?s.alt:b.dataset.alt;unzoom();d.classList.toggle('tall','tall' in b.dataset);d.showModal();d.scrollTop=0;}));
+  im.addEventListener('click',e=>{
+    if(d.classList.contains('zoomed')){unzoom();return;}
+    const r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+    d.classList.add('zoomed');im.style.width=(r.width*2)+'px';
+    requestAnimationFrame(()=>{const n=im.getBoundingClientRect();d.scrollLeft+=n.left+fx*n.width-d.clientWidth/2;d.scrollTop+=n.top+fy*n.height-d.clientHeight/2;});
+  });
+  document.getElementById('lb-close').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close();});
+  d.addEventListener('close',unzoom);
+}
+</script>
+</body>
+</html>
