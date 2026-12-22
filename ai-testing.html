@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI tools testing write-up</title>
+<meta name="claude:search" content="Short portfolio write-up: testing custom AI writing personas against general AI tools on six UX writing tasks, with a 1 to 5 score table, the finding that custom versions were not clearly better, the team decision, and a reusable scoring rubric.">
+<meta name="description" content="How I tested whether custom AI writing personas beat the tools my UX writing team already had.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./">Raf Miastkowski</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="./#work" aria-current="page">Recent work</a></li>
+        <li><a href="./#earlier">More work</a></li>
+        <li><a href="./#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cs-hero band">
+    <div class="wrap">
+      <a class="crumb" href="./#earlier">All work</a>
+      <h1>Testing whether our custom AI writing assistants beat the tools we already had</h1>
+      <p class="lede">My UX writing team was building custom AI personas and trying several AI tools, with no shared way to tell which worked best. I set up a test across six everyday UX writing tasks, scored each tool on a 1 to 5 scale, and found that the custom versions weren't clearly better. The team aligned on one tool, which cleared up the uncertainty and freed up time.</p>
+      <div class="stats">
+        <div><b>8</b><span>tools and persona versions tested</span></div>
+        <div><b>6</b><span>everyday UX writing tasks</span></div>
+        <div><b>3 to 3.5</b><span>average scores out of 5, with no clear winner among the custom versions</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="overview" aria-labelledby="ov-h">
+    <div class="wrap">
+      <h2 id="ov-h" class="sr">Overview</h2>
+      <dl class="overview">
+        <div><dt>Team</dt><dd>UX writing, Amazon Business</dd></div>
+        <div><dt>My role</dt><dd>UX Writer. I designed the test, ran it, and presented the results.</dd></div>
+        <div><dt>When</dt><dd>2025, shared with the team several times, including a Q4 team onsite</dd></div>
+        <div><dt>Tool names</dt><dd>Internal tools and personas are renamed on this page</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="problem" aria-labelledby="pr-h" style="padding-top:0">
+    <div class="wrap two">
+      <div>
+        <h2 id="pr-h">We trusted AI faster than we tested it</h2>
+        <p>AI answers read well, so it's easy to assume they are good. But fluent isn't the same as accurate, and confident isn't the same as correct. One tool, asked what an acronym meant at Amazon Business, gave a polished answer about the wrong thing.</p>
+        <p>Meanwhile, teammates had built custom writing personas on top of our AI tools, with style guides and instructions built in. Nobody knew if they did better than the tools on their own.</p>
+      </div>
+      <div>
+        <h3>What I wanted to learn</h3>
+        <dl class="gloss">
+          <div><dt>Do the custom personas help?</dt><dd>Compared with the AI tools people already used</dd></div>
+          <div><dt>For which tasks?</dt><dd>A tool can be great at one job and poor at another</dd></div>
+          <div><dt>Can we keep testing?</dt><dd>A method the team could repeat as tools change</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band greyband" id="results" aria-labelledby="re-h">
+    <div class="wrap">
+      <h2 id="re-h">The test and the results</h2>
+      <p style="max-width:760px">I gave each tool the same prompt for six tasks UX writers do every week, and scored each answer from 1 to 5. Two personas came in three versions each, so I tested the versions too.</p>
+      <div class="scroller" tabindex="0" role="region" aria-label="Score table, scrolls sideways on small screens">
+      <table class="scores">
+        <caption class="sr">Scores from 1 to 5 for each task and tool. A dash means the tool wasn't tested on that task.</caption>
+        <thead>
+          <tr><th scope="col">Task</th><th scope="col">Persona 1, v1</th><th scope="col">Persona 1, v2</th><th scope="col">Persona 1, v3</th><th scope="col" class="hl">Tool A</th><th scope="col">Tool B</th><th scope="col">Persona 2, v1</th><th scope="col">Persona 2, v2</th><th scope="col">Persona 2, v3</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Heuristic analysis</th><td>4</td><td>4</td><td>4</td><td class="hl">3</td><td>4</td><td>–</td><td>–</td><td>–</td></tr>
+          <tr><th scope="row">Improve a product email</th><td>4</td><td>3</td><td>4</td><td class="hl">5</td><td>3</td><td>5</td><td>3</td><td>3</td></tr>
+          <tr><th scope="row">Revise UI copy</th><td>3</td><td>2</td><td>3</td><td class="hl">4</td><td>3</td><td>3</td><td>1</td><td>1</td></tr>
+          <tr><th scope="row">Consider localization</th><td>4</td><td>4</td><td>4</td><td class="hl">3</td><td>4</td><td>–</td><td>–</td><td>–</td></tr>
+          <tr><th scope="row">Product naming variants</th><td>1</td><td>4</td><td>1</td><td class="hl">4</td><td>1</td><td>1</td><td>5</td><td>5</td></tr>
+          <tr><th scope="row">Grammar, spelling, and punctuation</th><td>3</td><td>2</td><td>4</td><td class="hl">2</td><td>3</td><td>3</td><td>4</td><td>3</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Average (5 is best)</th><td>3.17</td><td>3.17</td><td>3.33</td><td class="hl">3.5</td><td>3</td><td>3*</td><td>3.25*</td><td>3*</td></tr>
+        </tfoot>
+      </table>
+      </div>
+      <p class="note" style="margin-top:10px">* Tested on 4 of the 6 tasks. Tool A is a general AI assistant most of the team already used.</p>
+      <div class="two" style="margin-top:32px;align-items:start">
+        <div>
+          <h3>What the scores said</h3>
+          <ul class="plain">
+            <li><b>No clear winner.</b> The custom personas didn't score clearly higher than the tools on their own.</li>
+            <li><b>Every tool had a weak spot.</b> The same tool could score 5 on one task and 1 on another.</li>
+            <li><b>Answers weren't stable.</b> The same prompt gave different answers across tools, and sometimes across runs of the same tool.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What changed</h3>
+          <p>Most of the team already used Tool A at least sometimes, and it scored as well as anything else. So the team aligned on it until better tools arrived in 2026. That answered an open question, ended some of the tool-hopping, and freed up time for actual writing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="framework" aria-labelledby="fr-h">
+    <div class="wrap">
+      <h2 id="fr-h">A framework the team could reuse</h2>
+      <p style="max-width:760px">The first round was a quick, single-rater test, and I said so. To make the next one more reliable, I proposed a rubric that spells out what a 1, 3, and 5 look like, so different people score the same way.</p>
+      <div class="rtable rubric" role="table" aria-label="Scoring rubric">
+        <div class="rrow head" role="row"><span role="columnheader">Category</span><span role="columnheader">1</span><span role="columnheader">3</span><span role="columnheader">5</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Task understanding</b></span><span role="cell">Misunderstands</span><span role="cell">Partly correct</span><span role="cell">Fully aligned</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>UX quality</b></span><span role="cell">Unclear</span><span role="cell">Acceptable</span><span role="cell">Crisp and professional</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Accuracy</b></span><span role="cell">Makes things up</span><span role="cell">Mostly right</span><span role="cell">Verified, with sources</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Style and tone</b></span><span role="cell">Off-brand</span><span role="cell">Generic</span><span role="cell">On-brand</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Localization</b></span><span role="cell">Literal</span><span role="cell">Adequate</span><span role="cell">Reads like a native speaker</span></div>
+        <div class="rrow" role="row"><span role="cell"><b>Completeness</b></span><span role="cell">Missing parts</span><span role="cell">Mostly there</span><span role="cell">Fully complete</span></div>
+      </div>
+      <div class="two" style="margin-top:32px;align-items:start">
+        <div>
+          <h3>Next tests I proposed</h3>
+          <ul class="plain">
+            <li><b>Blind preference tests</b> by the whole team, instead of one rater</li>
+            <li><b>Accuracy checks:</b> does it cite sources, and does it say "I don't know"?</li>
+            <li><b>Time saved:</b> for example, a product email that takes a writer 2 hours</li>
+            <li><b>Repeat runs</b> to see if quality improves or slips over time</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Weighing the effort</h3>
+          <p>There's no end to what you could test, so I framed each test by its payoff: test enough to make a decision, and protect the team's time for the work itself. If the team settled on one tool, tracking it over time would matter more than comparing many tools once.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="outcome" aria-labelledby="ou-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="callout">
+        <h2 id="ou-h">Outcome</h2>
+        <p>A simple, honest test answered a question the team had been circling: the custom personas weren't worth more investment yet. The team aligned on one tool, and the rubric gave us a shared way to judge AI writing. That way of testing shaped how I later built and checked my own <a href="agent-skills.html">AI agent skills</a>.</p>
+      </div>
+      <div class="decision next">
+        <a class="btn" href="./#earlier">Back to all work</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Raf Miastkowski</span>
+  </div>
+</footer>
+</body>
+</html>

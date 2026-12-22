@@ -300,3 +300,14 @@ table.say.neutral td:last-child{color:var(--ink)}
 .shots.files{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:start}
 @media(max-width:820px){.shots.files{grid-template-columns:minmax(0,1fr)}}
 .shot-wide.guide{max-width:560px;margin-top:36px}
+.scroller{overflow-x:auto;margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.scroller:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+table.scores{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+table.scores th,table.scores td{padding:10px 12px;border-top:1px solid var(--line);text-align:center}
+table.scores thead th{border-top:0;background:var(--soft);font-size:12.5px;font-weight:700;color:var(--muted);vertical-align:bottom}
+table.scores th[scope=row]{text-align:left;font-weight:600}
+table.scores tfoot th,table.scores tfoot td{font-weight:700;border-top:2px solid var(--ink)}
+table.scores .hl{background:var(--tint)}
+table.scores thead .hl{background:#ffe2c2;color:var(--ink)}
+.rtable.rubric .rrow{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.rtable.rubric .rrow{grid-template-columns:repeat(3,minmax(0,1fr))}.rtable.rubric .rrow>span:first-child{grid-column:1/-1}}
