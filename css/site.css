@@ -384,3 +384,6 @@ table.scores thead th[rowspan]{vertical-align:top;color:var(--ink);font-size:13p
 .certs li span{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
 .certs-more{font-size:15px;color:var(--muted);margin-top:12px}
 .certs-more a{font-weight:600;color:var(--blue);white-space:nowrap}
+.certs li a{color:var(--ink);text-decoration:none}
+.certs li a:hover{color:var(--blue);text-decoration:underline}
+.certs li a .ext{margin-left:5px;vertical-align:-1px;color:var(--blue)}
