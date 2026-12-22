@@ -392,3 +392,10 @@ table.scores thead th[rowspan]{vertical-align:top;color:var(--ink);font-size:13p
 .certs-wrap .certs-h{margin-top:0}
 .certs-wrap .certs{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .about .wrap{row-gap:36px}
+/* contact */
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.contact .btn .ext,.flinks .ext{margin-left:6px}
+.flinks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px}
+.flinks a{color:var(--ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.flinks a:hover{color:var(--blue);text-decoration:underline}
+footer .wrap{align-items:center}
