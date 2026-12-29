@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261222">
+<link rel="stylesheet" href="css/site.css?v=20261229">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,9 +34,9 @@
     <div class="wrap">
       <a class="crumb" href="./#work">All work</a>
       <h1>Setting the words and formats an AI assistant uses for business payments</h1>
-      <p class="lede">Amazon Business Assistant was new, and designers across the org were drafting its replies with a general AI model. Each team named things differently and formatted money differently. I set the shared terms before the designs were built, then wrote the standards for how the agent shows payments, invoices, and balances.</p>
+      <p class="lede">Amazon Business Assistant was new, and designers across the org were drafting its replies with a general AI model. Each team named things differently and formatted money differently. I set the shared terms early, while designs were still taking shape, then wrote the standards for how the agent shows payments, invoices, and balances.</p>
       <div class="stats">
-        <div><b>13</b><span>terms, 5 core and 8 built on them, defined before design started</span></div>
+        <div><b>13</b><span>terms, 5 core and 8 built on them, defined before most designs were delivered</span></div>
         <div><b>11M+</b><span>organizations served by Amazon Business, where the assistant is built in</span></div>
         <div><b>About 30</b><span>Conversation Designers and UX Designers use these standards</span></div>
       </div>
@@ -69,7 +69,7 @@
     <div class="wrap two">
       <div>
         <h2 id="pr-h">A new agent with no shared words or formats</h2>
-        <p>The assistant would start as a chat window and later grow a large workspace that updates as the conversation goes. Designers were already planning features for it, and each team had its own words for the same things. Is a saved approval process a workflow, an automation, or a policy?</p>
+        <p>I wrote the terms early, before most designs were delivered. Teammates were already designing, but they had no guidance on what to call the agent's actions and UI elements. Is a saved approval process a workflow, an automation, or a policy? The terms had to work for the assistant as a chat window, and for later ideas where the agent could interact with the page itself.</p>
         <p>Replies had the same problem. Designers drafted them with a general AI model that had no conversation design guidance, so tables, balances, and links looked different on every team's flow.</p>
       </div>
       <div>
@@ -86,7 +86,7 @@
   <section class="band greyband" id="words" aria-labelledby="wo-h">
     <div class="wrap">
       <h2 id="wo-h">Words first: a model for what the agent works with</h2>
-      <p style="max-width:760px">Before anyone designed a screen, I defined the core things the agent creates, runs, or shows. Each term has a definition, properties that set it apart, and procurement examples, so a designer can tell which one a new feature is.</p>
+      <p style="max-width:760px">I defined the core things the agent creates, runs, or shows. Each term has a definition, properties that set it apart, and procurement examples, so a designer can tell which one a new feature is.</p>
       <div class="rtable terms" role="table" aria-label="Core terms">
         <div class="rrow head" role="row"><span role="columnheader">Term</span><span role="columnheader">What it is</span><span role="columnheader">Example</span></div>
         <div class="rrow" role="row"><span role="cell"><b>Task</b></span><span role="cell">One unit of work with a clear start and end. It can succeed, fail, or be retried.</span><span role="cell">Download an invoice PDF</span></div>
@@ -136,9 +136,10 @@
     <div class="wrap">
       <h2 id="mo-h">How the agent shows money</h2>
       <p style="max-width:760px">The payments and assistant teams both needed rules for how lists of payments, invoices, and credit memos appear in chat. I wrote one table pattern for all of them, and later built it into the <a href="agent-skills.html">conversation design skill</a> so drafts follow it automatically.</p>
-      <div class="two" style="align-items:start;margin-top:8px">
+      <div class="two moneygrid" style="margin-top:8px">
         <div>
           <h3>One pattern, set columns</h3>
+          <p>Each type of item has its own set of columns, always in the same order, so lists look the same in every reply.</p>
           <table class="say cols neutral">
             <thead><tr><th scope="col">Item</th><th scope="col">Columns</th></tr></thead>
             <tbody>
@@ -148,12 +149,14 @@
               <tr><td>Mixed types</td><td>Transaction, Balance, Status</td></tr>
             </tbody>
           </table>
+          <div>
           <ul class="plain" style="margin-top:20px">
             <li><b>Name the item, not "ID."</b> The column says "Invoice," and the date sits under each number instead of in its own column.</li>
             <li><b>Balances read "$X of $Y":</b> what's left, of the original amount. No minus signs.</li>
             <li><b>Statuses use the page's exact words,</b> so they turn into the same badges users see elsewhere.</li>
             <li><b>Show 5 rows at most.</b> Say the total, show the most recent, and link to the full list.</li>
           </ul>
+          </div>
         </div>
         <div>
           <h3>One amount, the page's word</h3>
@@ -166,13 +169,15 @@
               <tr><td>The whole account</td><td>You have $836.11 in unapplied funds.</td></tr>
             </tbody>
           </table>
+          <div>
           <p class="note" style="margin-top:14px">Not "amount due" for a single invoice. The page says "Balance."</p>
           <h3 style="margin-top:28px">Not everything is a table</h3>
           <p>To compare two business credit cards, a table looked tidy but hid the details people care about, like spending caps. Comparisons use one bulleted group per option instead, with what they share said once at the end.</p>
+          </div>
         </div>
       </div>
       <figure class="shot-wide guide">
-        <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/aba-table-guide.webp" width="650" height="686" loading="lazy" alt="A page from the formatting guidelines titled 'Allocation summary with totals.' A Don't example asks the user to confirm allocating a payment in one long sentence. Two Do examples show a proposed application as a short list for 2 or fewer invoices, and as a table with a total and the unapplied remainder for 3 or more."></button>
+        <button type="button" class="zoom" aria-label="Enlarge image"><img src="images/aba-table-guide-v2.webp" width="650" height="686" loading="lazy" alt="A page from the formatting guidelines titled 'Allocation summary with totals.' A Don't example asks the user to confirm allocating a payment in one long sentence. Two Do examples show a proposed application as a short list for 2 or fewer invoices, and as a table with a total and the unapplied remainder for 3 or more."></button>
         <figcaption>From the formatting guidelines: each rule has a Don't and a Do, written so designers and AI tools can both follow them.</figcaption>
       </figure>
     </div>
@@ -229,7 +234,7 @@
         <figure>
           <figcaption class="lbl af">After</figcaption>
           <div class="chatmock"><div class="agent">
-            <p>Proposed application (excluding paid):</p>
+            <p>Proposed application:</p>
             <ul class="kv"><li><b>INV-30418:</b> $215.00</li><li><b>INV-30452:</b> $50.00</li></ul>
             <p><b>Total:</b> $265.00<br><b>Remainder (unapplied):</b> $25.00</p>
           </div></div>
