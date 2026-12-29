@@ -72,7 +72,7 @@
     <div class="wrap two">
       <div>
         <h2 id="pr-h">Good guidelines, but every draft still needed fixing</h2>
-        <p>Amazon Business Assistant runs on its own model, managed by another team. Every conversation we designed had to match how that agent really responds, down to how it formats tables, buttons, and links.</p>
+        <p>Our team wrote the conversation design rules, and another team runs the model behind Amazon Business Assistant. Our designs guide how the agent is trained, but it doesn't always follow them word for word. The model is non-deterministic, so the same question can get a different reply each time. Drafts had to reflect how it really responds, down to how it formats tables, buttons, and links.</p>
         <p>Those rules lived in guideline docs. A first-draft spec plus its review took about four days, and drafts still needed tweaking before the agent team could use them.</p>
       </div>
       <div>
@@ -142,7 +142,9 @@
   <section class="band" id="rules" aria-labelledby="ru-h">
     <div class="wrap">
       <h2 id="ru-h">The rules inside it</h2>
-      <p>The self-check is where the content design lives. Each rule has a right and a wrong example, so the agent can fix its own drafts. It grew from 15 rules to 22 as teammates used it.</p>
+      <h3>Updating the rules for version 2</h3>
+      <p>The first version followed our team's original rules, but some didn't work well in practice. I audited how the assistant was formatting its responses, reviewed proposed updates with the team, and built the changes into CxD Agent 2.0. For example, suggested replies used to follow a stock "Do you want to:". Now the lead-in is a natural question, like "Want to apply a payment, or filter by status?" Teammates' drafts then needed less tweaking before handoff.</p>
+      <p>The self-check is where the content design lives. Each rule has a right and a wrong example, so the agent can fix its own drafts. It grew from 15 rules to 22 in version 2.</p>
       <div class="two" style="align-items:start;margin-top:8px">
         <div class="callout firsts">
           <h3>Check these first</h3>
@@ -173,7 +175,6 @@
         <div class="rrow" role="row"><span role="cell"><b>Device-neutral verbs</b></span><span role="cell" class="ok">Select Confirm</span><span role="cell" class="no">Click Confirm</span></div>
       </div>
       <p style="margin-top:18px">Two more rules don't fit a right-and-wrong pair but matter most for trust: every failure message says what happened, where things stand now, and what to do next. And the agent never makes up an answer. If it isn't sure, it says so and offers a next step.</p>
-      <p class="note" style="margin-top:12px">In the second version, I added more rules based on how Amazon Business Assistant behaves in production. Teammates' drafts needed less tweaking before they went to the agent team.</p>
     </div>
   </section>
 
