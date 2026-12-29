@@ -182,13 +182,13 @@ dialog#lightbox .close{display:block;margin:0 0 10px auto;min-height:44px;paddin
 .cards3 p{margin:10px 0 0;color:var(--muted)}
 .tag{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:6px}
 table.say{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
-table.say th{text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:2px solid var(--ink);padding:8px 12px 8px 0}
+table.say th{text-align:left;font-size:14px;font-weight:600;color:var(--muted);border-bottom:2px solid var(--ink);padding:8px 12px 8px 0}
 table.say td{border-bottom:1px solid var(--line);padding:12px 12px 12px 0;vertical-align:top}
 table.say td:first-child{font-weight:600;width:50%}
 .steps li b{display:block;margin-bottom:4px}
 .rtable{margin-top:20px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
 .rrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 18px;border-top:1px solid var(--line);font-size:15px}
-.rrow.head{border-top:0;background:var(--soft);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.rrow.head{border-top:0;background:var(--soft);font-size:14px;font-weight:700;color:var(--muted)}
 .rrow .ok,.rrow .no{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
 .rrow .ok{color:#14663a}
 .rrow .no{color:#a3261b;text-decoration:line-through;text-decoration-thickness:1px}
@@ -330,7 +330,7 @@ table.scores thead th[rowspan]{vertical-align:top;color:var(--ink);font-size:13p
 .idea .builds{font-weight:600;color:var(--accent)}
 .idea .src{font-size:14px;color:var(--muted);margin-bottom:8px!important}
 .mock{background:#fff;border:1px solid #e6e2da;border-radius:14px;padding:14px;font-size:13px;line-height:1.4;color:var(--ink);box-shadow:0 14px 30px -24px rgba(40,30,10,.5)}
-.mock .cap{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.mock .cap{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px}
 .mock table{width:100%;border-collapse:collapse}
 .mock th{font-size:11px;text-align:left;color:var(--muted);font-weight:600;padding:0 8px 6px 0;border-bottom:1px solid #ece8e0}
 .mock td{padding:7px 8px 7px 0;border-bottom:1px solid #f1eee8;vertical-align:top}
@@ -411,3 +411,4 @@ footer .wrap{align-items:center}
 .moneygrid>div>p{margin-bottom:0}
 .moneygrid table.say{align-self:start}
 .moneygrid table.say td:first-child{width:38%}
+.subh{font-size:23px;font-weight:700;margin:48px 0 6px}
