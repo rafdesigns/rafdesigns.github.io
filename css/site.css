@@ -406,3 +406,8 @@ footer .wrap{align-items:center}
 .faddr{font-weight:600;color:var(--ink);display:inline-flex;align-items:center;min-height:44px;user-select:all}
 .contact-h+.contact{margin-top:0}
 .contact-wrap{grid-column:1/-1}.contact-wrap .contact-h{margin-top:0}
+/* money tables aligned */
+@media(min-width:821px){.moneygrid{grid-template-rows:auto auto auto auto}.moneygrid>div{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}}
+.moneygrid>div>p{margin-bottom:0}
+.moneygrid table.say{align-self:start}
+.moneygrid table.say td:first-child{width:38%}
